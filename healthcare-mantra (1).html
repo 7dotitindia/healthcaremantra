@@ -1,0 +1,1793 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthcare Mantra — Your daily guide to better health</title>
+<meta name="description" content="Practical tips on fitness, nutrition and mental well-being, wellness essentials, a medicine tracker and doctor-reviewed fitness goals.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#F3FAF6}
+a{color:#0B5C4A}a:hover{color:#06392E}
+.hm{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;color:#0B2A26;-webkit-font-smoothing:antialiased}
+.hm *{box-sizing:border-box}
+.hm h1,.hm h2,.hm h3{font-family:'Bricolage Grotesque','Manrope',system-ui,sans-serif;text-wrap:balance}
+.hm p{text-wrap:pretty}
+.hm button{font-family:inherit;cursor:pointer}
+.hm-navlink{color:#0B2A26;text-decoration:none;font-weight:600;font-size:15px;padding:12px 14px;border-radius:999px}
+.hm-navlink:hover{background:#E1F2EA;color:#0B2A26}
+.hm-btn{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+.hm-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(11,42,38,.18)}
+.hm a:focus-visible,.hm button:focus-visible,.hm input:focus-visible{outline:3px solid #0B8F6A;outline-offset:3px}
+.hm-tilt{transition:transform .25s ease-out,box-shadow .3s ease}
+.hm-tilt:hover{box-shadow:0 30px 60px rgba(11,42,38,.14)}
+.hm-lift{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.hm-pcard:hover .hm-lift{transform:translateY(-12px)}
+.hm-floor{transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
+.hm-pcard:hover .hm-floor{transform:scale(.78);opacity:.55}
+@keyframes hm-spin{from{transform:rotateY(0deg)}to{transform:rotateY(-360deg)}}
+@keyframes hm-roll{from{transform:rotateX(0deg)}to{transform:rotateX(-360deg)}}
+@keyframes hm-cube{from{transform:rotateX(-16deg) rotateY(0deg)}to{transform:rotateX(-16deg) rotateY(-360deg)}}
+@keyframes hm-sway{0%,100%{transform:rotateX(14deg) rotateY(-28deg)}50%{transform:rotateX(6deg) rotateY(28deg)}}
+@keyframes hm-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-14px,0)}}
+@keyframes hm-orbit{from{transform:rotateX(72deg) rotateZ(0deg)}to{transform:rotateX(72deg) rotateZ(360deg)}}
+@keyframes hm-orbit2{from{transform:rotateY(64deg) rotateZ(360deg)}to{transform:rotateY(64deg) rotateZ(0deg)}}
+@keyframes hm-wave{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.hm-still *,.hm-still *::before,.hm-still *::after{animation:none !important}
+@media (prefers-reduced-motion: reduce){.hm *{animation:none !important;transition:none !important}}
+@media (max-width: 480px){.hm-orb{transform:scale(.78)}}
+</style>
+<style>
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<noscript><p style="font-family:system-ui,sans-serif;padding:24px">Healthcare Mantra needs JavaScript turned on to show this page.</p></noscript>
+<div id="app"></div>
+
+<!-- Page markup. {{name}} placeholders, <sc-for> loops and <sc-if> blocks
+     are filled in by the script at the bottom of this file. -->
+<template id="hm-template">
+<div class="{{rootClass}}" style="background:#F3FAF6">
+
+<!-- ============ NAV ============ -->
+<header style="position:sticky; top:0; z-index:50; background:rgba(243,250,246,.88); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-bottom:1px solid #DCEBE4">
+<div style="max-width:1280px; margin:0 auto; padding:10px 24px; display:flex; align-items:center; justify-content:space-between; gap:12px 20px; flex-wrap:wrap">
+<a href="#top" aria-label="Healthcare Mantra home" style="display:flex; align-items:center; gap:10px; text-decoration:none; color:#0B2A26; min-height:44px">
+<svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#0B2A26"></rect><path d="M18 9v18M9 18h18" stroke="{{accent}}" stroke-width="4" stroke-linecap="round"></path><path d="M22 10c4 0 6 2 6 6-4 0-6-2-6-6z" fill="#D4F66B"></path></svg>
+<span style="font-family:'Bricolage Grotesque','Manrope',sans-serif; font-weight:700; font-size:21px; letter-spacing:-.02em">Healthcare <span style="color:#0B7A5C">Mantra</span></span>
+</a>
+<nav aria-label="Main" style="display:flex; gap:2px; flex-wrap:wrap; align-items:center">
+<a class="hm-navlink" href="#focus">Focus areas</a>
+<a class="hm-navlink" href="#tips">Daily tips</a>
+<a class="hm-navlink" href="#shop">Shop</a>
+<a class="hm-navlink" href="#tools">Tools</a>
+<a class="hm-navlink" href="#medicines">Medicines</a>
+<a class="hm-navlink" href="#review">Doctor review</a>
+<a class="hm-navlink" href="https://healthcaremantra.in/about-2/">About</a>
+</nav>
+<div style="display:flex; gap:10px; align-items:center; position:relative">
+<a href="#newsletter" class="hm-btn" style="display:flex; align-items:center; min-height:44px; padding:0 20px; border-radius:999px; background:#0B2A26; color:#FFFFFF; text-decoration:none; font-weight:700; font-size:15px">Subscribe</a>
+<button onClick="{{toggleCart}}" aria-label="{{cartLabel}}" aria-expanded="{{cartOpen}}" class="hm-btn" style="position:relative; width:46px; height:46px; border-radius:50%; border:1.5px solid #0B2A26; background:#FFFFFF; color:#0B2A26; display:flex; align-items:center; justify-content:center; padding:0">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2l2-8H6.2"></path><path d="M11 19.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0zM18.5 19.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"></path></svg>
+<sc-if value="{{cartHasItems}}" hint-placeholder-val="{{ false }}">
+<span aria-hidden="true" style="position:absolute; top:-4px; right:-4px; min-width:22px; height:22px; padding:0 6px; border-radius:999px; background:{{accent}}; color:#052320; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; border:2px solid #F3FAF6">{{cartCount}}</span>
+</sc-if>
+</button>
+<sc-if value="{{cartOpen}}" hint-placeholder-val="{{ false }}">
+<div role="dialog" aria-label="Your cart" style="position:absolute; right:0; top:58px; width:min(340px, calc(100vw - 32px)); background:#FFFFFF; border:1px solid #DCEBE4; border-radius:22px; box-shadow:0 24px 60px rgba(11,42,38,.18); padding:20px; display:flex; flex-direction:column; gap:14px; z-index:60">
+<div style="display:flex; align-items:center; justify-content:space-between; gap:12px">
+<strong style="font-family:'Bricolage Grotesque','Manrope',sans-serif; font-size:20px">Your cart</strong>
+<button onClick="{{closeCart}}" aria-label="Close cart" style="width:44px; height:44px; border-radius:50%; border:1px solid #DCEBE4; background:#FFFFFF; color:#0B2A26; display:flex; align-items:center; justify-content:center; padding:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<sc-if value="{{cartEmpty}}" hint-placeholder-val="{{ true }}">
+<p style="margin:0; color:#4E6B64; font-size:15px; line-height:1.55">Your cart is empty. Add a few essentials from the shop.</p>
+</sc-if>
+<sc-for list="{{cartItems}}" as="ci" hint-placeholder-count="0">
+<div style="display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid #EEF5F1">
+<span aria-hidden="true" style="width:14px; height:14px; border-radius:50%; background:{{ci.color}}; flex:0 0 auto"></span>
+<span style="flex:1; min-width:0; font-weight:600; font-size:15px">{{ci.name}}</span>
+<span style="color:#4E6B64; font-size:14px; font-weight:700">{{ci.qty}}</span>
+<button onClick="{{ci.remove}}" aria-label="{{ci.removeLabel}}" style="width:44px; height:44px; border-radius:12px; border:1px solid #DCEBE4; background:#FFFFFF; color:#0B2A26; display:flex; align-items:center; justify-content:center; padding:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+</div>
+</sc-for>
+<sc-if value="{{cartHasItems}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid #DCEBE4; font-weight:700"><span>Total</span><span>₹ [PRICE]</span></div>
+<button class="hm-btn" style="min-height:50px; border-radius:999px; border:0; background:#0B2A26; color:#FFFFFF; font-weight:800; font-size:15px">Checkout</button>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" onMouseMove="{{heroMove}}" onMouseLeave="{{heroLeave}}" style="position:relative; overflow:hidden; background:#062B28; color:#EAF7F1">
+<div aria-hidden="true" style="position:absolute; right:-10%; top:-20%; width:70%; height:140%; background:radial-gradient(closest-side, rgba(61,220,151,.16), rgba(6,43,40,0)); pointer-events:none"></div>
+<div style="position:relative; max-width:1280px; margin:0 auto; padding:64px 24px 80px; display:flex; flex-wrap:wrap; align-items:center; gap:24px 40px">
+<div style="flex:1 1 460px; min-width:0; display:flex; flex-direction:column; gap:28px">
+<p style="margin:0; align-self:flex-start; display:flex; gap:10px; align-items:center; padding:8px 16px; border:1px solid rgba(234,247,241,.2); border-radius:999px; font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#A8D5C6"><span aria-hidden="true" style="width:8px; height:8px; border-radius:50%; background:{{accent}}"></span>Fitness · Nutrition · Mind</p>
+<h1 style="margin:0; font-size:clamp(46px, 6.2vw, 92px); line-height:.98; letter-spacing:-.035em; font-weight:700">Your daily guide to <span style="color:{{accent}}">better health.</span></h1>
+<p style="margin:0; max-width:520px; font-size:clamp(17px, 1.4vw, 20px); line-height:1.6; color:#B9D6CD">Bite-size, practical tips on fitness, nutrition and mental well-being — plus the everyday essentials that go with them.</p>
+<div style="display:flex; gap:12px; flex-wrap:wrap">
+<a href="#tips" class="hm-btn" style="display:flex; align-items:center; gap:10px; min-height:54px; padding:0 26px; border-radius:999px; background:{{accent}}; color:#052320; text-decoration:none; font-weight:800; font-size:16px">Explore daily tips<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="#shop" class="hm-btn" style="display:flex; align-items:center; min-height:54px; padding:0 26px; border-radius:999px; border:1.5px solid rgba(234,247,241,.35); color:#EAF7F1; text-decoration:none; font-weight:700; font-size:16px">Shop essentials</a>
+</div>
+<div style="display:flex; align-items:center; gap:14px; padding:14px 14px 14px 20px; border-radius:20px; background:rgba(255,255,255,.06); border:1px solid rgba(234,247,241,.14); max-width:480px">
+<div style="flex:1; min-width:0">
+<p style="margin:0; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#8FB8AC; font-weight:800">Today's mantra</p>
+<p aria-live="polite" style="margin:4px 0 0; font-family:'Bricolage Grotesque','Manrope',sans-serif; font-size:21px; font-weight:600; color:#EAF7F1">{{mantra}}</p>
+</div>
+<button onClick="{{nextMantra}}" aria-label="Show another mantra" class="hm-btn" style="width:48px; height:48px; flex:0 0 auto; border-radius:50%; border:1.5px solid rgba(234,247,241,.3); background:transparent; color:#EAF7F1; display:flex; align-items:center; justify-content:center; padding:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"></path></svg></button>
+</div>
+</div>
+<div style="flex:1 1 440px; min-width:0; position:relative; height:clamp(380px, 44vw, 580px)">
+<canvas id="hm-helix" ref="{{setHeroCanvas}}" aria-hidden="true" style="position:absolute; inset:0; width:100%; height:100%; display:block"></canvas>
+<div aria-hidden="true" style="position:absolute; left:2%; top:10%; display:flex; align-items:center; gap:10px; padding:8px 16px 8px 8px; border-radius:16px; background:rgba(6,43,40,.62); border:1px solid rgba(234,247,241,.16); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 18px 40px rgba(0,0,0,.28); animation:hm-float 6s ease-in-out infinite">
+<span style="width:36px; height:36px; border-radius:11px; background:#D4F66B; display:flex; align-items:center; justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"></path></svg></span>
+<span style="font-weight:700; font-size:14px">Fitness &amp; Exercise</span>
+</div>
+<div aria-hidden="true" style="position:absolute; right:0; top:44%; display:flex; align-items:center; gap:10px; padding:8px 16px 8px 8px; border-radius:16px; background:rgba(6,43,40,.62); border:1px solid rgba(234,247,241,.16); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 18px 40px rgba(0,0,0,.28); animation:hm-float 7s ease-in-out infinite; animation-delay:-2.5s">
+<span style="width:36px; height:36px; border-radius:11px; background:#FFC27A; display:flex; align-items:center; justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7c-3-2-7 0-7 5s3 9 5 9c1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-4 5-9s-4-7-7-5zM12 7c0-2 1-4 3-4"></path></svg></span>
+<span style="font-weight:700; font-size:14px">Nutrition &amp; Diet</span>
+</div>
+<div aria-hidden="true" style="position:absolute; left:12%; bottom:8%; display:flex; align-items:center; gap:10px; padding:8px 16px 8px 8px; border-radius:16px; background:rgba(6,43,40,.62); border:1px solid rgba(234,247,241,.16); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 18px 40px rgba(0,0,0,.28); animation:hm-float 6.5s ease-in-out infinite; animation-delay:-4s">
+<span style="width:36px; height:36px; border-radius:11px; background:#C3B5FF; display:flex; align-items:center; justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B2A26" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20c-4 0-8-3-8-7 3 0 6 2 8 5 2-3 5-5 8-5 0 4-4 7-8 7zM12 18c-2-3-2-8 0-12 2 4 2 9 0 12z"></path></svg></span>
+<span style="font-weight:700; font-size:14px">Mental Health &amp; Mindfulness</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ FOCUS AREAS ============ -->
+<section id="focus" style="background:#F3FAF6">
+<div style="max-width:1280px; margin:0 auto; padding:96px 24px 80px; display:flex; flex-direction:column; gap:40px">
+<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:20px">
+<div style="display:flex; flex-direction:column; gap:14px; max-width:640px">
+<p style="margin:0; font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#0B7A5C">Focus areas</p>
+<h2 style="margin:0; font-size:clamp(34px, 4vw, 56px); line-height:1.02; letter-spacing:-.03em">Four pillars of a healthier routine</h2>
+</div>
+<p style="margin:0; max-width:420px; color:#4E6B64; font-size:17px; line-height:1.6">Pick a focus and we'll line up the tips that matter. Move your cursor over a card to tilt it.</p>
+</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap:20px">
+<sc-for list="{{areas}}" as="a" hint-placeholder-count="4">
+<div class="hm-tilt" onMouseMove="{{a.tilt}}" onMouseLeave="{{a.untilt}}" style="position:relative; background:#FFFFFF; border:1px solid #DCEBE4; border-radius:28px; padding:28px; display:flex; flex-direction:column; gap:16px; min-height:350px; transform-style:preserve-3d">
+<div style="height:124px; perspective:520px; display:flex; align-items:center; padding-left:6px">
+<div style="position:relative; width:92px; height:92px; transform-style:preserve-3d; animation:hm-sway 7s ease-in-out infinite; animation-delay:{{a.delay}}">
+<sc-for list="{{a.layers}}" as="l" hint-placeholder-count="10">
+<div style="position:absolute; inset:0; border-radius:26px; background:{{l.bg}}; transform:translateZ({{l.z}}px)"></div>
+</sc-for>
+<div style="position:absolute; inset:0; border-radius:26px; background:{{a.color}}; transform:translateZ(1px); display:flex; align-items:center; justify-content:center; box-shadow:inset 0 2px 0 rgba(255,255,255,.65)">
+<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#0B2A26" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{a.icon}}"></path></svg>
+</div>
+</div>
+</div>
+<h3 style="margin:0; font-size:24px; line-height:1.15; letter-spacing:-.02em">{{a.name}}</h3>
+<p style="margin:0; color:#4E6B64; font-size:15px; line-height:1.6; flex-grow:1">{{a.blurb}}</p>
+<a href="#tips" onClick="{{a.pick}}" style="display:flex; justify-content:space-between; align-items:center; gap:12px; text-decoration:none; color:#0B2A26; font-weight:800; font-size:15px; padding-top:16px; border-top:1px solid #E6F1EC; min-height:44px">{{a.countLabel}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- ============ TIPS (BLOG) RING ============ -->
+<section id="tips" style="background:#E4F4EC; overflow:hidden">
+<div style="max-width:1280px; margin:0 auto; padding:96px 24px; display:flex; flex-wrap:wrap; gap:40px; align-items:center">
+<div style="flex:1 1 360px; min-width:0; max-width:470px; display:flex; flex-direction:column; gap:24px">
+<p style="margin:0; font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#0B7A5C">Daily tips · from the journal</p>
+<h2 style="margin:0; font-size:clamp(34px, 4vw, 56px); line-height:1.02; letter-spacing:-.03em">Tips you can try today</h2>
+<p style="margin:0; color:#3F5D56; font-size:17px; line-height:1.6">Every article boils down to one habit you can start now. Spin the ring, then flip the front card for the how-to.</p>
+<div role="group" aria-label="Filter tips by topic" style="display:flex; flex-wrap:wrap; gap:8px">
+<sc-for list="{{tipCats}}" as="c" hint-placeholder-count="6">
+<button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height:44px; padding:0 16px; border-radius:999px; border:1.5px solid {{c.border}}; background:{{c.bg}}; color:{{c.ink}}; font-weight:700; font-size:14px">{{c.label}}</button>
+</sc-for>
+</div>
+<div role="group" aria-label="Jump to a tip" style="display:flex; flex-wrap:wrap; gap:8px">
+<sc-for list="{{tipPager}}" as="x" hint-placeholder-count="9">
+<button onClick="{{x.pick}}" aria-label="{{x.label}}" aria-current="{{x.current}}" style="width:48px; height:48px; border-radius:14px; border:1.5px solid {{x.border}}; background:{{x.bg}}; color:{{x.ink}}; font-weight:800; font-size:14px; font-variant-numeric:tabular-nums; padding:0">{{x.num}}</button>
+</sc-for>
+</div>
+<div style="display:flex; align-items:center; gap:12px">
+<button onClick="{{prevTip}}" aria-label="Previous tip" class="hm-btn" style="width:54px; height:54px; border-radius:50%; border:1.5px solid #0B2A26; background:#FFFFFF; color:#0B2A26; display:flex; align-items:center; justify-content:center; padding:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></button>
+<button onClick="{{nextTip}}" aria-label="Next tip" class="hm-btn" style="width:54px; height:54px; border-radius:50%; border:0; background:#0B2A26; color:#FFFFFF; display:flex; align-items:center; justify-content:center; padding:0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button>
+<span aria-live="polite" style="font-weight:700; color:#3F5D56; font-size:15px; font-variant-numeric:tabular-nums; margin-left:6px">{{tipCounter}}</span>
+</div>
+</div>
+<div style="flex:999 1 560px; min-width:0; position:relative; height:540px; perspective:1300px; display:flex; align-items:center; justify-content:center; -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%); mask-image:linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%)">
+<div aria-hidden="true" style="position:absolute; left:15%; right:15%; bottom:22px; height:46px; border-radius:50%; background:radial-gradient(closest-side, rgba(11,42,38,.2), rgba(11,42,38,0))"></div>
+<div style="position:relative; width:{{cardW}}px; height:400px; transform-style:preserve-3d; transform:translateZ(-{{radius}}px) rotateY({{ringDeg}}deg); transition:transform .95s cubic-bezier(.2,.8,.2,1)">
+<sc-for list="{{ringTips}}" as="t" hint-placeholder-count="9">
+<div style="position:absolute; inset:0; transform-style:preserve-3d; transform:rotateY({{t.deg}}deg) translateZ({{t.r}}px)">
+<div style="position:absolute; inset:0; transform-style:preserve-3d; transform:rotateY({{t.flip}}deg); transition:transform .8s cubic-bezier(.2,.8,.2,1)">
+<article style="position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; opacity:{{t.op}}; transition:opacity .6s ease; background:#FFFFFF; border-radius:28px; border:1px solid #CFE6DB; box-shadow:0 30px 60px rgba(11,42,38,.14); padding:26px; display:flex; flex-direction:column; gap:14px">
+<div style="display:flex; align-items:center; justify-content:space-between; gap:10px">
+<span style="display:flex; align-items:center; gap:8px; padding:6px 12px 6px 6px; border-radius:999px; background:{{t.color}}; font-size:13px; font-weight:800; color:#0B2A26"><span style="width:24px; height:24px; border-radius:50%; background:rgba(255,255,255,.65); display:flex; align-items:center; justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0B2A26" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{t.icon}}"></path></svg></span>{{t.catName}}</span>
+<span style="font-family:'Bricolage Grotesque','Manrope',sans-serif; font-size:15px; font-weight:700; color:#56716A">Tip {{t.num}}</span>
+</div>
+<h3 style="margin:4px 0 0; font-size:25px; line-height:1.12; letter-spacing:-.02em">{{t.title}}</h3>
+<p style="margin:0; color:#4E6B64; font-size:15px; line-height:1.6; flex-grow:1">{{t.why}}</p>
+<button onClick="{{t.activate}}" tabIndex="{{t.tab}}" class="hm-btn" style="min-height:48px; border-radius:999px; border:1.5px solid #0B2A26; background:#0B2A26; color:#FFFFFF; font-weight:800; font-size:15px; display:flex; align-items:center; justify-content:center; gap:10px">{{t.cta}}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"></path></svg></button>
+</article>
+<article style="position:absolute; inset:0; backface-visibility:hidden; -webkit-backface-visibility:hidden; transform:rotateY(180deg); opacity:{{t.op}}; background:#0B2A26; color:#EAF7F1; border-radius:28px; box-shadow:0 30px 60px rgba(11,42,38,.22); padding:26px; display:flex; flex-direction:column; gap:14px">
+<p style="margin:0; font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#A8D5C6">Try this</p>
+<h3 style="margin:0; font-size:22px; line-height:1.15; letter-spacing:-.02em">{{t.title}}</h3>
+<ol style="margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:10px; flex-grow:1">
+<sc-for list="{{t.steps}}" as="st" hint-placeholder-count="3">
+<li style="display:flex; gap:12px; align-items:flex-start; font-size:15px; line-height:1.5"><span style="flex:0 0 auto; width:26px; height:26px; border-radius:50%; background:{{t.color}}; color:#0B2A26; font-size:13px; font-weight:800; display:flex; align-items:center; justify-content:center">{{st.n}}</span><span>{{st.text}}</span></li>
+</sc-for>
+</ol>
+<div style="display:flex; gap:10px; align-items:center; justify-content:space-between">
+<a href="{{t.url}}" tabIndex="{{t.backTab}}" style="color:#D4F66B; font-weight:700; font-size:14px; min-height:44px; display:flex; align-items:center">Read the article</a>
+<button onClick="{{t.flipBack}}" tabIndex="{{t.backTab}}" aria-label="Flip card back" style="width:44px; height:44px; border-radius:50%; border:1.5px solid rgba(234,247,241,.35); background:transparent; color:#EAF7F1; display:flex; align-items:center; justify-content:center; padding:0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"></path></svg></button>
+</div>
+</article>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ SHOP ============ -->
+<section id="shop" style="background:#F3FAF6">
+<div style="max-width:1280px; margin:0 auto; padding:96px 24px; display:flex; flex-direction:column; gap:32px">
+<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:20px">
+<div style="display:flex; flex-direction:column; gap:14px; max-width:640px">
+<p style="margin:0; font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#0B7A5C">Shop</p>
+<h2 style="margin:0; font-size:clamp(34px, 4vw, 56px); line-height:1.02; letter-spacing:-.03em">Wellness essentials</h2>
+<p style="margin:0; color:#4E6B64; font-size:17px; line-height:1.6">Hand-picked basics to pair with the tips — from your morning multivitamin to an evening cup of herbal tea.</p>
+</div>
+<div role="group" aria-label="Filter products" style="display:flex; flex-wrap:wrap; gap:8px">
+<sc-for list="{{shopCats}}" as="c" hint-placeholder-count="5">
+<button onClick="{{c.pick}}" aria-pressed="{{c.pressed}}" style="min-height:44px; padding:0 16px; border-radius:999px; border:1.5px solid {{c.border}}; background:{{c.bg}}; color:{{c.ink}}; font-weight:700; font-size:14px">{{c.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap:20px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="6">
+<article class="hm-pcard hm-tilt" onMouseMove="{{p.tilt}}" onMouseLeave="{{p.untilt}}" style="background:#FFFFFF; border:1px solid #DCEBE4; border-radius:28px; overflow:hidden; display:flex; flex-direction:column">
+<div style="position:relative; height:260px; background:{{p.tint}}; display:flex; align-items:center; justify-content:center">
+<span style="position:absolute; left:16px; top:16px; padding:6px 12px; border-radius:999px; background:rgba(255,255,255,.8); font-size:12px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:#0B2A26">{{p.catLabel}}</span>
+<div aria-hidden="true" class="hm-floor" style="position:absolute; bottom:24px; left:50%; width:{{p.floorW}}px; margin-left:-{{p.floorWh}}px; height:20px; border-radius:50%; background:radial-gradient(closest-side, rgba(11,42,38,.3), rgba(11,42,38,0))"></div>
+<div aria-hidden="true" class="hm-lift" style="position:relative; width:{{p.bw}}px; height:{{p.totalH}}px">
+
+<sc-if value="{{p.isJar}}" hint-placeholder-val="{{ true }}">
+<div style="position:absolute; left:50%; top:0; width:{{p.lw}}px; margin-left:-{{p.lwh}}px; height:{{p.lh}}px; border-radius:10px 10px 6px 6px; background:linear-gradient(90deg, {{p.lidDark}} 0%, {{p.lid}} 28%, {{p.lidLight}} 40%, {{p.lid}} 58%, {{p.lidDark}} 100%)"></div>
+<div style="position:absolute; left:0; top:{{p.lh}}px; width:{{p.bw}}px; height:{{p.bh}}px; border-radius:{{p.rad}}px; background:{{p.body}}"></div>
+<div style="position:absolute; left:0; top:{{p.bandY}}px; width:{{p.bw}}px; height:{{p.bandH}}px; perspective:600px">
+<div style="position:absolute; inset:0; transform-style:preserve-3d; animation:hm-spin {{p.speed}}s linear infinite">
+<sc-for list="{{p.strips}}" as="s" hint-placeholder-count="16">
+<div style="position:absolute; left:50%; top:0; width:{{s.w}}px; margin-left:-{{s.wh}}px; height:100%; background:{{s.bg}}; color:{{s.ink}}; transform:rotateY({{s.deg}}deg) translateZ({{s.r}}px); backface-visibility:hidden; -webkit-backface-visibility:hidden; display:flex; align-items:center; justify-content:center; font-family:'Bricolage Grotesque','Manrope',sans-serif; font-weight:800; font-size:{{s.fs}}px; line-height:1">{{s.ch}}</div>
+</sc-for>
+</div>
+</div>
+<div style="position:absolute; left:0; top:{{p.lh}}px; width:{{p.bw}}px; height:{{p.bh}}px; border-radius:{{p.rad}}px; background:linear-gradient(90deg, rgba(11,42,38,.32) 0%, rgba(11,42,38,0) 20%, rgba(255,255,255,.55) 31%, rgba(255,255,255,0) 44%, rgba(11,42,38,0) 68%, rgba(11,42,38,.34) 100%); pointer-events:none"></div>
+</sc-if>
+
+<sc-if value="{{p.isBox}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute; inset:0; perspective:700px">
+<div style="position:absolute; left:50%; top:50%; width:0; height:0; transform-style:preserve-3d; animation:hm-cube {{p.speed}}s linear infinite">
+<sc-for list="{{p.faces}}" as="fc" hint-placeholder-count="6">
+<div style="position:absolute; left:-{{fc.hw}}px; top:-{{fc.hh}}px; width:{{fc.w}}px; height:{{fc.h}}px; background:{{fc.bg}}; color:{{fc.ink}}; transform:{{fc.tf}}; backface-visibility:hidden; -webkit-backface-visibility:hidden; border-radius:4px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; text-align:center; font-family:'Bricolage Grotesque','Manrope',sans-serif"><span style="font-size:{{fc.fs}}px; font-weight:800; line-height:1; letter-spacing:.01em">{{fc.t1}}</span><span style="font-size:10px; font-weight:800; letter-spacing:.14em">{{fc.t2}}</span></div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{p.isMat}}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute; left:0; top:0; width:{{p.bw}}px; height:{{p.bh}}px; border-radius:{{p.rad}}px; background:{{p.body}}"></div>
+<div style="position:absolute; inset:0; perspective:600px">
+<div style="position:absolute; inset:0; transform-style:preserve-3d; animation:hm-roll {{p.speed}}s linear infinite">
+<sc-for list="{{p.strips}}" as="s" hint-placeholder-count="16">
+<div style="position:absolute; left:{{p.inset}}px; right:{{p.inset}}px; top:50%; height:{{s.w}}px; margin-top:-{{s.wh}}px; background:{{s.bg}}; transform:rotateX({{s.deg}}deg) translateZ({{s.r}}px); backface-visibility:hidden; -webkit-backface-visibility:hidden"></div>
+</sc-for>
+</div>
+</div>
+<div style="position:absolute; left:0; top:0; width:{{p.bw}}px; height:{{p.bh}}px; border-radius:{{p.rad}}px; background:linear-gradient(180deg, rgba(11,42,38,.3) 0%, rgba(11,42,38,0) 18%, rgba(255,255,255,.5) 30%, rgba(255,255,255,0) 44%, rgba(11,42,38,0) 66%, rgba(11,42,38,.34) 100%); pointer-events:none"></div>
+<div style="position:absolute; left:6px; top:50%; width:{{p.endW}}px; height:{{p.endH}}px; margin-top:-{{p.endHh}}px; border-radius:50%; border:3px solid rgba(11,42,38,.25); box-shadow:inset 0 0 0 6px rgba(255,255,255,.18)"></div>
+</sc-if>
+
+</div>
+</div>
+<div style="padding:22px 24px 24px; display:flex; flex-direction:column; gap:10px; flex-grow:1">
+<h3 style="margin:0; font-size:22px; line-height:1.2; letter-spacing:-.02em">{{p.name}}</h3>
+<p style="margin:0; color:#4E6B64; font-size:15px; line-height:1.55; flex-grow:1">{{p.desc}}</p>
+<div style="display:flex; align-items:center; justify-content:space-between; gap:12px; padding-top:14px; border-top:1px solid #EEF5F1">
+<span style="font-family:'Bricolage Grotesque','Manrope',sans-serif; font-weight:700; font-size:20px">₹ [PRICE]</span>
+<button onClick="{{p.add}}" aria-label="{{p.addLabel}}" class="hm-btn" style="min-height:46px; padding:0 18px; border-radius:999px; border:1.5px solid #0B2A26; background:{{p.btnBg}}; color:{{p.btnInk}}; font-weight:800; font-size:14px; display:flex; align-items:center; gap:8px">
+<sc-if value="{{p.inCart}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></sc-if>
+<sc-if value="{{p.notInCart}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></sc-if>
+{{p.btnText}}</button>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- ============ TOOLS ============ -->
+<section id="tools" style="background:#062B28; color:#EAF7F1">
+<div style="max-width:1280px; margin:0 auto; padding:96px 24px; display:flex; flex-direction:column; gap:40px">
+<div style="display:flex; flex-direction:column; gap:14px; max-width:680px">
+<p style="margin:0; font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#8FD9BC">Wellness tools</p>
+<h2 style="margin:0; font-size:clamp(34px, 4vw, 56px); line-height:1.02; letter-spacing:-.03em">Two tiny tools for a better day</h2>
+<p style="margin:0; color:#B9D6CD; font-size:17px; line-height:1.6">Breathe along with the orb, or log your water as you go. No sign-up needed.</p>
+</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(460px, 100%), 1fr)); gap:20px">
+
+<div style="background:rgba(255,255,255,.04); border:1px solid rgba(234,247,241,.12); border-radius:28px; padding:32px; display:flex; flex-direction:column; gap:20px">
+<div style="display:flex; flex-direction:column; gap:8px">
+<h3 style="margin:0; font-size:28px; letter-spacing:-.02em">Box breathing</h3>
+<p style="margin:0; color:#B9D6CD; font-size:15px; line-height:1.6">Breathe in, hold, breathe out, hold — four counts each, for four rounds.</p>
+</div>
+<div aria-hidden="true" style="position:relative; height:320px; perspective:900px; display:flex; align-items:center; justify-content:center">
+<div class="hm-orb" style="position:relative; width:240px; height:240px; transform-style:preserve-3d">
+<div style="position:absolute; left:-40px; top:-40px; width:320px; height:320px; border-radius:50%; border:2px solid {{ringColor}}; animation:hm-orbit 14s linear infinite"></div>
+<div style="position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 34% 30%, #FFFFFF 0%, {{accent}} 24%, #0B7A5C 62%, #04332A 100%); box-shadow:0 0 90px {{glowColor}}; transform:scale({{orbScale}}); transition:transform 4s ease-in-out"></div>
+<div style="position:absolute; left:-24px; top:-24px; width:288px; height:288px; border-radius:50%; border:1.5px dashed rgba(212,246,107,.55); animation:hm-orbit2 18s linear infinite"></div>
+</div>
+</div>
+<div style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap">
+<div aria-live="polite" style="display:flex; flex-direction:column; gap:4px; min-width:0">
+<p style="margin:0; font-family:'Bricolage Grotesque','Manrope',sans-serif; font-size:30px; font-weight:700; letter-spacing:-.02em">{{breathLabel}} <span style="color:{{accent}}; font-variant-numeric:tabular-nums">{{breathCount}}</span></p>
+<p style="margin:0; color:#B9D6CD; font-size:15px">{{breathSub}}</p>
+</div>
+<button onClick="{{toggleBreath}}" class="hm-btn" style="min-height:52px; padding:0 24px; border-radius:999px; border:0; background:{{accent}}; color:#052320; font-weight:800; font-size:15px; display:flex; align-items:center; gap:10px">
+<sc-if value="{{breathOff}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"></path></svg></sc-if>
+<sc-if value="{{breathOn}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14"></path></svg></sc-if>
+{{breathBtn}}</button>
+</div>
+</div>
+
+<div style="background:rgba(255,255,255,.04); border:1px solid rgba(234,247,241,.12); border-radius:28px; padding:32px; display:flex; flex-direction:column; gap:24px">
+<div style="display:flex; flex-direction:column; gap:8px">
+<h3 style="margin:0; font-size:28px; letter-spacing:-.02em">Hydration tracker</h3>
+<p style="margin:0; color:#B9D6CD; font-size:15px; line-height:1.6">Tap a glass each time you finish one. Set a goal that suits you.</p>
+</div>
+<div style="display:flex; gap:28px; align-items:center; flex-wrap:wrap">
+<div aria-hidden="true" style="position:relative; width:120px; height:230px; flex:0 0 auto; margin:0 auto">
+<div style="position:absolute; left:50%; top:0; width:58px; margin-left:-29px; height:24px; border-radius:8px; background:linear-gradient(90deg, #B7CFC8 0%, #EAF7F1 35%, #FFFFFF 45%, #D3E6E0 70%, #9DB8B0 100%)"></div>
+<div style="position:absolute; left:0; right:0; top:20px; bottom:0; border-radius:32px; border:2px solid rgba(234,247,241,.4); background:rgba(255,255,255,.05); overflow:hidden">
+<div style="position:absolute; left:0; right:0; bottom:0; height:{{fillPct}}%; background:linear-gradient(180deg, #8FE6F4 0%, #2FA9C9 100%); transition:height .7s cubic-bezier(.2,.8,.2,1)">
+<svg viewBox="0 0 240 12" preserveAspectRatio="none" style="position:absolute; left:0; top:-11px; width:200%; height:12px; opacity:{{waveOp}}; animation:hm-wave 3.5s linear infinite"><path d="M0 6Q15 0 30 6T60 6T90 6T120 6T150 6T180 6T210 6T240 6V12H0Z" fill="#8FE6F4"></path></svg>
+</div>
+<div style="position:absolute; inset:0; background:linear-gradient(90deg, rgba(0,0,0,.18) 0%, rgba(255,255,255,0) 22%, rgba(255,255,255,.28) 32%, rgba(255,255,255,0) 44%, rgba(0,0,0,0) 70%, rgba(0,0,0,.2) 100%)"></div>
+</div>
+</div>
+<div style="flex:1 1 240px; min-width:0; display:flex; flex-direction:column; gap:18px">
+<div aria-live="polite">
+<p style="margin:0; font-family:'Bricolage Grotesque','Manrope',sans-serif; font-size:48px; font-weight:700; letter-spacing:-.03em; line-height:1; font-variant-numeric:tabular-nums">{{glasses}}<span style="color:#8FB8AC; font-size:28px"> / {{goal}} glasses</span></p>
+<p style="margin:8px 0 0; color:#B9D6CD; font-size:15px">{{hydroStatus}}</p>
+</div>
+<div role="group" aria-label="Glasses of water today" style="display:flex; flex-wrap:wrap; gap:8px">
+<sc-for list="{{glassList}}" as="g" hint-placeholder-count="8">
+<button onClick="{{g.pick}}" aria-label="{{g.label}}" aria-pressed="{{g.pressed}}" style="width:46px; height:56px; border-radius:14px; border:1.5px solid {{g.border}}; background:rgba(255,255,255,.04); color:#EAF7F1; display:flex; align-items:center; justify-content:center; padding:0">
+<svg width="22" height="28" viewBox="0 0 24 30" aria-hidden="true"><path d="M5.3 12h13.4l-1.3 15H6.6z" fill="{{g.fill}}"></path><path d="M4 3h16l-2 24H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path></svg>
+</button>
+</sc-for>
+</div>
+<div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+<span style="font-weight:700; font-size:14px; color:#B9D6CD; margin-right:4px">Daily goal</span>
+<button onClick="{{goalDown}}" aria-label="Lower daily goal" style="width:44px; height:44px; border-radius:12px; border:1.5px solid rgba(234,247,241,.3); background:transparent; color:#EAF7F1; display:flex; align-items:center; justify-content:center; padding:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+<span style="min-width:28px; text-align:center; font-weight:800; font-variant-numeric:tabular-nums">{{goal}}</span>
+<button onClick="{{goalUp}}" aria-label="Raise daily goal" style="width:44px; height:44px; border-radius:12px; border:1.5px solid rgba(234,247,241,.3); background:transparent; color:#EAF7F1; display:flex; align-items:center; justify-content:center; padding:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+<button onClick="{{resetWater}}" style="margin-left:auto; min-height:44px; padding:0 16px; border-radius:999px; border:1.5px solid rgba(234,247,241,.3); background:transparent; color:#EAF7F1; font-weight:700; font-size:14px">Reset</button>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ============ MEDICINE TRACKER ============ -->
+<section id="medicines" style="background:#F3FAF6">
+<div style="max-width:1280px; margin:0 auto; padding:96px 24px; display:flex; flex-direction:column; gap:40px">
+<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:24px 40px">
+<div style="flex:1 1 420px; min-width:0; display:flex; flex-direction:column; gap:14px; max-width:680px">
+<p style="margin:0; font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#0B7A5C">Medicine tracker</p>
+<h2 style="margin:0; font-size:clamp(34px, 4vw, 56px); line-height:1.02; letter-spacing:-.03em">Keep every prescription on track</h2>
+<p style="margin:0; color:#4E6B64; font-size:17px; line-height:1.6">Add what you're taking — Vitamin D, an iron tablet, anything your doctor prescribed — with who prescribed it and since when. We count the days, follow the course and show what's due today.</p>
+<p style="margin:0; display:flex; gap:10px; align-items:flex-start; color:#3F5D56; font-size:14px; line-height:1.55; font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto; margin-top:1px"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg>For your own records. Always take medicines exactly as prescribed, and check with your doctor before stopping or changing a dose.</p>
+</div>
+<div aria-hidden="true" style="position:relative; flex:0 1 360px; min-width:260px; height:280px; display:flex; align-items:center; justify-content:center">
+<div style="position:absolute; left:50%; top:50%; width:250px; height:250px; margin:-125px 0 0 -125px; border-radius:50%; background:radial-gradient(circle at 50% 42%, #FFE6CF 0%, #FCEFE3 45%, rgba(243,250,246,0) 72%)"></div>
+<div style="position:absolute; left:2%; top:12%; animation:hm-float 5s ease-in-out infinite; animation-delay:-1s">
+<div style="position:relative; width:88px; height:32px; border-radius:16px; transform:rotate(-32deg); background:linear-gradient(90deg, #FF8F6B 0%, #FF8F6B 50%, #FFFFFF 50%, #FFFFFF 100%); box-shadow:0 14px 26px rgba(11,42,38,.16)"><div style="position:absolute; inset:0; border-radius:16px; background:linear-gradient(180deg, rgba(11,42,38,.16) 0%, rgba(255,255,255,.7) 28%, rgba(255,255,255,0) 52%, rgba(11,42,38,.22) 100%)"></div></div>
+</div>
+<div style="position:absolute; right:4%; bottom:18%; animation:hm-float 6s ease-in-out infinite; animation-delay:-3s">
+<div style="position:relative; width:70px; height:26px; border-radius:13px; transform:rotate(24deg); background:linear-gradient(90deg, #B6A4FF 0%, #B6A4FF 50%, #FFFFFF 50%, #FFFFFF 100%); box-shadow:0 14px 26px rgba(11,42,38,.16)"><div style="position:absolute; inset:0; border-radius:13px; background:linear-gradient(180deg, rgba(11,42,38,.16) 0%, rgba(255,255,255,.7) 28%, rgba(255,255,255,0) 52%, rgba(11,42,38,.22) 100%)"></div></div>
+</div>
+<div style="position:absolute; bottom:22px; left:50%; width:120px; margin-left:-60px; height:20px; border-radius:50%; background:radial-gradient(closest-side, rgba(11,42,38,.28), rgba(11,42,38,0))"></div>
+<div style="position:relative; width:{{rx.bw}}px; height:{{rx.totalH}}px; animation:hm-float 6s ease-in-out infinite">
+<div style="position:absolute; left:50%; top:0; width:{{rx.lw}}px; margin-left:-{{rx.lwh}}px; height:{{rx.lh}}px; border-radius:10px 10px 6px 6px; background:linear-gradient(90deg, {{rx.lidDark}} 0%, {{rx.lid}} 28%, {{rx.lidLight}} 40%, {{rx.lid}} 58%, {{rx.lidDark}} 100%)"></div>
+<div style="position:absolute; left:0; top:{{rx.lh}}px; width:{{rx.bw}}px; height:{{rx.bh}}px; border-radius:{{rx.rad}}px; background:{{rx.body}}"></div>
+<div style="position:absolute; left:0; top:{{rx.bandY}}px; width:{{rx.bw}}px; height:{{rx.bandH}}px; perspective:600px">
+<div style="position:absolute; inset:0; transform-style:preserve-3d; animation:hm-spin {{rx.speed}}s linear infinite">
+<sc-for list="{{rx.strips}}" as="s" hint-placeholder-count="16">
+<div style="position:absolute; left:50%; top:0; width:{{s.w}}px; margin-left:-{{s.wh}}px; height:100%; background:{{s.bg}}; color:{{s.ink}}; transform:rotateY({{s.deg}}deg) translateZ({{s.r}}px); backface-visibility:hidden; -webkit-backface-visibility:hidden; display:flex; align-items:center; justify-content:center; font-family:'Bricolage Grotesque','Manrope',sans-serif; font-weight:800; font-size:{{s.fs}}px; line-height:1">{{s.ch}}</div>
+</sc-for>
+</div>
+</div>
+<div style="position:absolute; left:0; top:{{rx.lh}}px; width:{{rx.bw}}px; height:{{rx.bh}}px; border-radius:{{rx.rad}}px; background:linear-gradient(90deg, rgba(11,42,38,.32) 0%, rgba(11,42,38,0) 20%, rgba(255,255,255,.55) 31%, rgba(255,255,255,0) 44%, rgba(11,42,38,0) 68%, rgba(11,42,38,.34) 100%)"></div>
+</div>
+</div>
+</div>
+
+<div style="display:flex; flex-wrap:wrap; gap:20px; align-items:flex-start">
+<form novalidate onSubmit="{{addMed}}" style="flex:1 1 340px; max-width:460px; min-width:0; background:#FFFFFF; border:1px solid #DCEBE4; border-radius:28px; padding:28px; display:flex; flex-direction:column; gap:16px">
+<h3 style="margin:0; font-size:24px; letter-spacing:-.02em">Add a medicine</h3>
+<div style="display:flex; flex-direction:column; gap:6px">
+<label for="med-name" style="font-weight:700; font-size:14px">Medicine name</label>
+<input id="med-name" type="text" placeholder="e.g. Vitamin D3" value="{{medForm.name}}" onChange="{{medName}}" style="height:50px; width:100%; padding:0 16px; border-radius:14px; border:1.5px solid #C6DDD3; background:#FBFEFC; color:#0B2A26; font-family:inherit; font-size:15px">
+</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap:12px">
+<div style="display:flex; flex-direction:column; gap:6px; min-width:0">
+<label for="med-dose" style="font-weight:700; font-size:14px">Dose</label>
+<input id="med-dose" type="text" placeholder="e.g. 1 tablet" value="{{medForm.dose}}" onChange="{{medDose}}" style="height:50px; width:100%; padding:0 16px; border-radius:14px; border:1.5px solid #C6DDD3; background:#FBFEFC; color:#0B2A26; font-family:inherit; font-size:15px">
+</div>
+<div style="display:flex; flex-direction:column; gap:6px; min-width:0">
+<label for="med-freq" style="font-weight:700; font-size:14px">How often</label>
+<select id="med-freq" value="{{medForm.freq}}" onChange="{{medFreq}}" style="height:50px; width:100%; padding:0 12px; border-radius:14px; border:1.5px solid #C6DDD3; background:#FBFEFC; color:#0B2A26; font-family:inherit; font-size:15px">
+<option value="daily">Once a day</option>
+<option value="twice">Twice a day</option>
+<option value="weekly">Once a week</option>
+<option value="asneeded">As needed</option>
+</select>
+</div>
+</div>
+<div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap:12px">
+<div style="display:flex; flex-direction:column; gap:6px; min-width:0">
+<label for="med-start" style="font-weight:700; font-size:14px">Started on</label>
+<input id="med-start" type="date" value="{{medForm.start}}" onChange="{{medStart}}" style="height:50px; width:100%; padding:0 12px; border-radius:14px; border:1.5px solid #C6DDD3; background:#FBFEFC; color:#0B2A26; font-family:inherit; font-size:15px">
+</div>
+<div style="display:flex; flex-direction:column; gap:6px; min-width:0">
+<label for="med-course" style="font-weight:700; font-size:14px">Course length</label>
+<select id="med-course" value="{{medForm.course}}" onChange="{{medCourse}}" style="height:50px; width:100%; padding:0 12px; border-radius:14px; border:1.5px solid #C6DDD3; background:#FBFEFC; color:#0B2A26; font-family:inherit; font-size:15px">
+<option value="0">Ongoing</option>
+<option value="1">1 week</option>
+<option value="2">2 weeks</option>
+<option value="4">4 weeks</option>
+<option value="8">8 weeks</option>
+<option value="12">12 weeks</option>
+<option value="26">6 months</option>
+</select>
+</div>
+</div>
+<div style="display:flex; flex-direction:column; gap:6px">
+<label for="med-doctor" style="font-weight:700; font-size:14px">Prescribed by</label>
+<input id="med-doctor" type="text" placeholder="Doctor's name" value="{{medForm.doctor}}" onChange="{{medDoctor}}" style="height:50px; width:100%; padding:0 16px; border-radius:14px; border:1.5px solid #C6DDD3; background:#FBFEFC; color:#0B2A26; font-family:inherit; font-size:15px">
+</div>
+<div style="display:flex; flex-direction:column; gap:6px">
+<label for="med-reason" style="font-weight:700; font-size:14px">What it's for <span style="font-weight:600; color:#56716A">(optional)</span></label>
+<input id="med-reason" type="text" placeholder="e.g. Low vitamin D levels" value="{{medForm.reason}}" onChange="{{medReason}}" style="height:50px; width:100%; padding:0 16px; border-radius:14px; border:1.5px solid #C6DDD3; background:#FBFEFC; color:#0B2A26; font-family:inherit; font-size:15px">
+</div>
+<sc-if value="{{medHasErr}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin:0; color:#9A3412; font-weight:700; font-size:14px">{{medErr}}</p>
+</sc-if>
+<sc-if value="{{medHasMsg}}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin:0; color:#0B7A5C; font-weight:700; font-size:14px">{{medMsg}}</p>
+</sc-if>
+<button type="submit" class="hm-btn" style="min-height:54px; border-radius:999px; border:0; background:{{accent}}; color:#052320; font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; gap:10px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add to my tracker</button>
+</form>
+
+<div style="flex:999 1 520px; min-width:0; display:flex; flex-direction:column; gap:16px">
+<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px">
+<h3 style="margin:0; font-size:24px; letter-spacing:-.02em">My medicines</h3>
+<div style="display:flex; gap:8px; flex-wrap:wrap">
+<span style="display:flex; align-items:center; min-height:34px; padding:0 14px; border-radius:999px; background:#0B2A26; color:#FFFFFF; font-size:13px; font-weight:800">{{medDueLabel}}</span>
+<span style="display:flex; align-items:center; min-height:34px; padding:0 14px; border-radius:999px; background:#FFFFFF; border:1px solid #DCEBE4; color:#0B2A26; font-size:13px; font-weight:700">{{medCountLabel}}</span>
+</div>
+</div>
+<sc-if value="{{medEmpty}}" hint-placeholder-val="{{ false }}">
+<div style="background:#FFFFFF; border:1.5px dashed #C6DDD3; border-radius:24px; padding:40px 28px; text-align:center; color:#4E6B64; font-size:16px; line-height:1.6">Nothing here yet. Add your first medicine to start tracking it.</div>
+</sc-if>
+<sc-for list="{{medCards}}" as="m" hint-placeholder-count="2">
+<article style="background:#FFFFFF; border:1px solid #DCEBE4; border-radius:24px; padding:22px; display:flex; flex-direction:column; gap:16px">
+<div style="display:flex; gap:14px; align-items:flex-start">
+<span aria-hidden="true" style="flex:0 0 auto; width:52px; height:52px; border-radius:16px; background:{{m.color}}; display:flex; align-items:center; justify-content:center; box-shadow:inset 0 2px 0 rgba(255,255,255,.6), 0 6px 0 {{m.shade}}"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0B2A26" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7zM8.5 8.5l7 7"></path></svg></span>
+<div style="flex:1; min-width:0; display:flex; flex-direction:column; gap:4px">
+<div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap">
+<h4 style="margin:0; font-family:'Bricolage Grotesque','Manrope',sans-serif; font-size:22px; letter-spacing:-.02em">{{m.name}}</h4>
+<sc-if value="{{m.example}}" hint-placeholder-val="{{ false }}"><span style="padding:3px 10px; border-radius:999px; background:#EEF5F1; color:#3F5D56; font-size:12px; font-weight:800">Example</span></sc-if>
+</div>
+<p style="margin:0; color:#4E6B64; font-size:15px; font-weight:600">{{m.doseLine}}</p>
+</div>
+<button onClick="{{m.remove}}" aria-label="{{m.removeLabel}}" style="flex:0 0 auto; width:44px; height:44px; border-radius:12px; border:1px solid #DCEBE4; background:#FFFFFF; color:#0B2A26; display:flex; align-items:center; justify-content:center; padding:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:8px">
+<span style="display:flex; align-items:center; gap:8px; min-height:34px; padding:0 12px; border-radius:999px; background:#F3FAF6; font-size:13px; font-weight:700"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"></path></svg>{{m.sinceLabel}}</span>
+<span style="display:flex; align-items:center; gap:8px; min-height:34px; padding:0 12px; border-radius:999px; background:#F3FAF6; font-size:13px; font-weight:700"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v6a4 4 0 0 0 8 0V3M10 13v3a4 4 0 0 0 8 0v-2M20 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0z"></path></svg>{{m.doctorLabel}}</span>
+<sc-if value="{{m.hasReason}}" hint-placeholder-val="{{ false }}"><span style="display:flex; align-items:center; gap:8px; min-height:34px; padding:0 12px; border-radius:999px; background:#F3FAF6; font-size:13px; font-weight:700"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l9 9-8 8zM7.5 8h.01"></path></svg>{{m.reasonLabel}}</span></sc-if>
+</div>
+<div style="display:flex; flex-direction:column; gap:8px">
+<div style="display:flex; justify-content:space-between; gap:12px; font-size:14px"><span style="font-weight:800">{{m.courseLabel}}</span><span style="color:#4E6B64; font-weight:600">{{m.courseRight}}</span></div>
+<sc-if value="{{m.hasCourse}}" hint-placeholder-val="{{ true }}">
+<div role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{m.coursePct}}" style="height:10px; border-radius:999px; background:#E3F0EA; overflow:hidden"><div style="height:100%; width:{{m.coursePct}}%; border-radius:999px; background:{{m.bar}}; transition:width .6s ease"></div></div>
+</sc-if>
+</div>
+<div style="display:flex; flex-wrap:wrap; gap:16px; align-items:flex-end; justify-content:space-between; padding-top:16px; border-top:1px solid #EEF5F1">
+<div style="display:flex; flex-direction:column; gap:8px">
+<span style="font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#56716A">Last 7 days</span>
+<ul aria-label="Doses logged in the last 7 days" style="margin:0; padding:0; list-style:none; display:flex; gap:6px">
+<sc-for list="{{m.days}}" as="d" hint-placeholder-count="7">
+<li aria-label="{{d.aria}}" style="width:40px; display:flex; flex-direction:column; align-items:center; gap:4px">
+<span aria-hidden="true" style="font-size:11px; font-weight:700; color:#56716A">{{d.wd}}</span>
+<span aria-hidden="true" style="width:32px; height:32px; border-radius:10px; border:1.5px solid {{d.border}}; background:{{d.bg}}; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; color:#0B2A26">{{d.mark}}</span>
+</li>
+</sc-for>
+</ul>
+</div>
+<div style="display:flex; flex-direction:column; gap:8px; align-items:flex-start">
+<p aria-live="polite" style="margin:0; font-size:14px; font-weight:800; color:{{m.statusColor}}">{{m.status}}</p>
+<button onClick="{{m.log}}" class="hm-btn" style="min-height:46px; padding:0 18px; border-radius:999px; border:1.5px solid #0B2A26; background:{{m.btnBg}}; color:{{m.btnInk}}; font-weight:800; font-size:14px">{{m.btnText}}</button>
+</div>
+</div>
+</article>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ DOCTOR REVIEW ============ -->
+<section id="review" style="background:#E4F4EC">
+<div style="max-width:1280px; margin:0 auto; padding:96px 24px; display:flex; flex-direction:column; gap:36px">
+<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:24px 40px">
+<div style="flex:1 1 420px; min-width:0; display:flex; flex-direction:column; gap:14px; max-width:680px">
+<p style="margin:0; font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#0B7A5C">Doctor review</p>
+<h2 style="margin:0; font-size:clamp(34px, 4vw, 56px); line-height:1.02; letter-spacing:-.03em">Have a doctor review your fitness goals</h2>
+<p style="margin:0; color:#3F5D56; font-size:17px; line-height:1.6">Share a goal, a timeline and any health notes — even your medicine list. A doctor reviews it and replies with a go-ahead or a safer tweak.</p>
+</div>
+<div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap">
+<div aria-hidden="true" style="width:96px; height:96px; perspective:520px; display:flex; align-items:center; justify-content:center">
+<div style="position:relative; width:76px; height:76px; transform-style:preserve-3d; animation:hm-sway 7s ease-in-out infinite">
+<sc-for list="{{docLayers}}" as="l" hint-placeholder-count="10">
+<div style="position:absolute; inset:0; border-radius:22px; background:{{l.bg}}; transform:translateZ({{l.z}}px)"></div>
+</sc-for>
+<div style="position:absolute; inset:0; border-radius:22px; background:#C3B5FF; transform:translateZ(1px); display:flex; align-items:center; justify-content:center; box-shadow:inset 0 2px 0 rgba(255,255,255,.65)"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#0B2A26" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9zM8 4.5H6V21h12V4.5h-2M9 13.5l2 2 4-4"></path></svg></div>
+</div>
+</div>
+<div role="group" aria-label="Choose a view" style="display:flex; gap:4px; padding:5px; border-radius:999px; background:#FFFFFF; border:1px solid #CFE6DB">
+<button onClick="{{showMember}}" aria-pressed="{{memberView}}" style="min-height:46px; padding:0 20px; border-radius:999px; border:0; background:{{memberTabBg}}; color:{{memberTabInk}}; font-weight:800; font-size:14px">Member view</button>
+<button onClick="{{showDoctor}}" aria-pressed="{{doctorView}}" style="min-height:46px; padding:0 14px 0 20px; border-radius:999px; border:0; background:{{doctorTabBg}}; color:{{doctorTabInk}}; font-weight:800; font-size:14px; display:flex; align-items:center; gap:10px">Doctor view<span aria-label="{{pendingAria}}" style="min-width:24px; height:24px; padding:0 7px; border-radius:999px; background:#FFE2B8; color:#0B2A26; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center">{{pendingCount}}</span></button>
+</div>
+</div>
+</div>
+
+<sc-if value="{{memberView}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex; flex-wrap:wrap; gap:20px; align-items:flex-start">
+<form novalidate onSubmit="{{submitGoal}}" style="flex:1 1 340px; max-width:460px; min-width:0; background:#FFFFFF; border:1px solid #CFE6DB; border-radius:28px; padding:28px; display:flex; flex-direction:column; gap:16px">
+<h3 style="margin:0; font-size:24px; letter-spacing:-.02em">Submit a goal for review</h3>
+<fieldset style="border:0; margin:0; padding:0; min-width:0">
+<legend style="font-weight:700; font-size:14px; padding:0; margin:0 0 8px">Goal area</legend>
+<div style="display:flex; flex-wrap:wrap; gap:8px">
+<sc-for list="{{goalAreas}}" as="ga" hint-placeholder-count="5">
+<button type="button" onClick="{{ga.pick}}" aria-pressed="{{ga.pressed}}" style="min-height:44px; padding:0 16px; border-radius:999px; border:1.5px solid {{ga.border}}; background:{{ga.bg}}; color:{{ga.ink}}; font-weight:700; font-size:14px">{{ga.label}}</button>
+</sc-for>
+</div>
+</fieldset>
+<div style="display:flex; flex-direction:column; gap:6px">
+<label for="goal-text" style="font-weight:700; font-size:14px">Your goal</label>
+<input id="goal-text" type="text" placeholder="e.g. Walk 8,000 steps a day" value="{{goalForm.text}}" onChange="{{goalText}}" style="height:50px; width:100%; padding:0 16px; border-radius:14px; border:1.5px solid #C6DDD3; background:#FBFEFC; color:#0B2A26; font-family:inherit; font-size:15px">
+</div>
+<div style="display:flex; flex-direction:column; gap:6px">
+<label for="goal-weeks" style="font-weight:700; font-size:14px">Timeline</label>
+<select id="goal-weeks" value="{{goalForm.weeks}}" onChange="{{goalWeeks}}" style="height:50px; width:100%; padding:0 12px; border-radius:14px; border:1.5px solid #C6DDD3; background:#FBFEFC; color:#0B2A26; font-family:inherit; font-size:15px">
+<option value="4">4 weeks</option>
+<option value="8">8 weeks</option>
+<option value="12">12 weeks</option>
+<option value="24">6 months</option>
+</select>
+</div>
+<div style="display:flex; flex-direction:column; gap:6px">
+<label for="goal-notes" style="font-weight:700; font-size:14px">Health notes <span style="font-weight:600; color:#56716A">(optional)</span></label>
+<textarea id="goal-notes" rows="3" placeholder="Conditions, injuries or anything a doctor should know" value="{{goalForm.notes}}" onChange="{{goalNotes}}" style="width:100%; padding:12px 16px; border-radius:14px; border:1.5px solid #C6DDD3; background:#FBFEFC; color:#0B2A26; font-family:inherit; font-size:15px; line-height:1.5; resize:vertical"></textarea>
+</div>
+<label style="display:flex; gap:12px; align-items:center; min-height:44px; font-weight:700; font-size:14px; cursor:pointer">
+<input type="checkbox" checked="{{goalForm.withMeds}}" onChange="{{goalWithMeds}}" style="width:20px; height:20px; accent-color:#0B2A26; flex:0 0 auto">
+Share my medicine list ({{medCountShort}})
+</label>
+<sc-if value="{{goalHasErr}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin:0; color:#9A3412; font-weight:700; font-size:14px">{{goalErr}}</p>
+</sc-if>
+<sc-if value="{{goalSent}}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin:0; padding:12px 14px; border-radius:14px; background:#F3FAF6; color:#0B5C4A; font-weight:700; font-size:14px; line-height:1.5">Sent for review. Switch to Doctor view to see how a doctor handles it.</p>
+</sc-if>
+<button type="submit" class="hm-btn" style="min-height:54px; border-radius:999px; border:0; background:#0B2A26; color:#FFFFFF; font-weight:800; font-size:16px; display:flex; align-items:center; justify-content:center; gap:10px">Send for review<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</form>
+
+<div style="flex:999 1 520px; min-width:0; display:flex; flex-direction:column; gap:16px">
+<h3 style="margin:0; font-size:24px; letter-spacing:-.02em">Your goals</h3>
+<sc-for list="{{myGoals}}" as="g" hint-placeholder-count="2">
+<article style="background:#FFFFFF; border:1px solid #CFE6DB; border-radius:24px; padding:22px; display:flex; flex-direction:column; gap:14px">
+<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap">
+<span style="padding:6px 12px; border-radius:999px; background:{{g.statusBg}}; color:#0B2A26; font-size:13px; font-weight:800">{{g.statusLabel}}</span>
+<span style="color:#4E6B64; font-size:13px; font-weight:600">{{g.submittedLabel}}</span>
+</div>
+<h4 style="margin:0; font-family:'Bricolage Grotesque','Manrope',sans-serif; font-size:22px; line-height:1.2; letter-spacing:-.02em">{{g.text}}</h4>
+<div style="display:flex; flex-wrap:wrap; gap:8px">
+<span style="padding:5px 12px; border-radius:999px; background:{{g.areaColor}}; font-size:13px; font-weight:800">{{g.areaLabel}}</span>
+<span style="padding:5px 12px; border-radius:999px; background:#F3FAF6; font-size:13px; font-weight:700">{{g.weeksLabel}}</span>
+<sc-if value="{{g.hasMeds}}" hint-placeholder-val="{{ false }}"><span style="padding:5px 12px; border-radius:999px; background:#F3FAF6; font-size:13px; font-weight:700">Medicines shared</span></sc-if>
+</div>
+<sc-if value="{{g.reviewed}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; gap:14px; align-items:flex-start; padding:16px; border-radius:18px; background:#F3FAF6">
+<span aria-hidden="true" style="flex:0 0 auto; width:40px; height:40px; border-radius:50%; background:#0B2A26; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800">Dr</span>
+<div style="display:flex; flex-direction:column; gap:4px; min-width:0">
+<p style="margin:0; font-size:14px; color:#3F5D56"><strong style="color:#0B2A26">{{g.reviewer}}</strong> · {{g.reviewedLabel}}</p>
+<p style="margin:0; font-size:15px; line-height:1.6">{{g.note}}</p>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{g.pending}}" hint-placeholder-val="{{ false }}">
+<p style="margin:0; color:#4E6B64; font-size:14px">The doctor's reply will appear here.</p>
+</sc-if>
+</article>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{doctorView}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex; flex-wrap:wrap; gap:20px; align-items:flex-start">
+<div style="flex:999 1 560px; min-width:0; display:flex; flex-direction:column; gap:16px">
+<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap">
+<h3 style="margin:0; font-size:24px; letter-spacing:-.02em">Review queue</h3>
+<span style="display:flex; align-items:center; gap:8px; min-height:34px; padding:0 14px; border-radius:999px; background:#FFFFFF; border:1px solid #CFE6DB; font-size:13px; font-weight:700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B7A5C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM9 12l2 2 4-4"></path></svg>Signed in as Dr. [Name]</span>
+</div>
+<sc-if value="{{queueEmpty}}" hint-placeholder-val="{{ false }}">
+<div style="background:#FFFFFF; border:1.5px dashed #C6DDD3; border-radius:24px; padding:40px 28px; text-align:center; color:#4E6B64; font-size:16px">All caught up — no goals waiting for review.</div>
+</sc-if>
+<sc-for list="{{queue}}" as="q" hint-placeholder-count="1">
+<article style="background:#FFFFFF; border:1px solid #CFE6DB; border-radius:24px; padding:24px; display:flex; flex-direction:column; gap:16px">
+<div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap">
+<span style="color:#4E6B64; font-size:13px; font-weight:700">Member goal · {{q.submittedLabel}}</span>
+<span style="padding:5px 12px; border-radius:999px; background:{{q.areaColor}}; font-size:13px; font-weight:800">{{q.areaLabel}} · {{q.weeksLabel}}</span>
+</div>
+<h4 style="margin:0; font-family:'Bricolage Grotesque','Manrope',sans-serif; font-size:24px; line-height:1.2; letter-spacing:-.02em">{{q.text}}</h4>
+<dl style="margin:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap:12px">
+<div style="padding:14px 16px; border-radius:16px; background:#F3FAF6; display:flex; flex-direction:column; gap:4px"><dt style="font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#56716A">Health notes</dt><dd style="margin:0; font-size:15px; line-height:1.5">{{q.notesText}}</dd></div>
+<div style="padding:14px 16px; border-radius:16px; background:#F3FAF6; display:flex; flex-direction:column; gap:4px"><dt style="font-size:12px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:#56716A">Medicines</dt><dd style="margin:0; font-size:15px; line-height:1.5">{{q.medsText}}</dd></div>
+</dl>
+<div style="display:flex; flex-direction:column; gap:6px">
+<label for="{{q.fieldId}}" style="font-weight:700; font-size:14px">Note to member</label>
+<textarea id="{{q.fieldId}}" rows="3" placeholder="Guidance on pace, precautions or a safer target" value="{{q.draft}}" onChange="{{q.onDraft}}" style="width:100%; padding:12px 16px; border-radius:14px; border:1.5px solid #C6DDD3; background:#FBFEFC; color:#0B2A26; font-family:inherit; font-size:15px; line-height:1.5; resize:vertical"></textarea>
+</div>
+<sc-if value="{{q.err}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin:0; color:#9A3412; font-weight:700; font-size:14px">Add a note explaining the change you're suggesting.</p>
+</sc-if>
+<div style="display:flex; gap:10px; flex-wrap:wrap">
+<button onClick="{{q.approve}}" class="hm-btn" style="min-height:50px; padding:0 22px; border-radius:999px; border:0; background:#0B2A26; color:#FFFFFF; font-weight:800; font-size:15px; display:flex; align-items:center; gap:8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Approve goal</button>
+<button onClick="{{q.adjust}}" class="hm-btn" style="min-height:50px; padding:0 22px; border-radius:999px; border:1.5px solid #0B2A26; background:#FFFFFF; color:#0B2A26; font-weight:800; font-size:15px">Suggest changes</button>
+</div>
+</article>
+</sc-for>
+</div>
+<div style="flex:1 1 320px; max-width:440px; min-width:0; display:flex; flex-direction:column; gap:12px">
+<h3 style="margin:0; font-size:24px; letter-spacing:-.02em">Recently reviewed</h3>
+<sc-if value="{{reviewedEmpty}}" hint-placeholder-val="{{ false }}">
+<p style="margin:0; color:#4E6B64; font-size:15px">Nothing reviewed yet.</p>
+</sc-if>
+<sc-for list="{{reviewedList}}" as="rv" hint-placeholder-count="1">
+<div style="background:#FFFFFF; border:1px solid #CFE6DB; border-radius:20px; padding:16px 18px; display:flex; flex-direction:column; gap:8px">
+<div style="display:flex; justify-content:space-between; gap:10px; align-items:center; flex-wrap:wrap"><span style="padding:4px 10px; border-radius:999px; background:{{rv.statusBg}}; font-size:12px; font-weight:800">{{rv.statusLabel}}</span><span style="color:#4E6B64; font-size:13px; font-weight:600">{{rv.reviewedLabel}}</span></div>
+<p style="margin:0; font-weight:700; font-size:15px; line-height:1.4">{{rv.text}}</p>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<p style="margin:0; display:flex; gap:10px; align-items:flex-start; color:#3F5D56; font-size:14px; line-height:1.55; font-weight:600; max-width:760px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto; margin-top:1px"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6zM12 8v5M12 16h.01"></path></svg>Doctor reviews offer general guidance on your goals. They aren't a diagnosis or a substitute for an in-person consultation — for symptoms or emergencies, see a doctor right away.</p>
+</div>
+</section>
+
+<!-- ============ NEWSLETTER + PARTNER ============ -->
+<section id="newsletter" style="background:#F3FAF6">
+<div style="max-width:1280px; margin:0 auto; padding:96px 24px; display:grid; grid-template-columns:repeat(auto-fit, minmax(min(440px, 100%), 1fr)); gap:20px">
+<div style="background:{{accent}}; border-radius:32px; padding:clamp(28px, 4vw, 48px); display:flex; flex-direction:column; gap:20px; color:#052320">
+<p style="margin:0; font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase">Newsletter</p>
+<h2 style="margin:0; font-size:clamp(30px, 3.4vw, 46px); line-height:1.04; letter-spacing:-.03em">Get our wellness newsletter</h2>
+<p style="margin:0; font-size:17px; line-height:1.6; max-width:480px">Science-backed tips on fitness, nutrition, mental health and medical news — straight to your inbox.</p>
+<sc-if value="{{subForm}}" hint-placeholder-val="{{ true }}">
+<form novalidate onSubmit="{{subscribe}}" style="display:flex; flex-direction:column; gap:10px">
+<label for="hm-email" style="font-weight:800; font-size:14px">Email address</label>
+<div style="display:flex; gap:10px; flex-wrap:wrap">
+<input id="hm-email" type="email" autocomplete="email" placeholder="you@example.com" value="{{email}}" onChange="{{onEmail}}" style="flex:1 1 240px; min-width:0; height:56px; padding:0 22px; border-radius:999px; border:1.5px solid #052320; background:#FFFFFF; color:#052320; font-family:inherit; font-size:16px">
+<button type="submit" class="hm-btn" style="height:56px; padding:0 28px; border-radius:999px; border:0; background:#052320; color:#FFFFFF; font-weight:800; font-size:16px">Subscribe</button>
+</div>
+<sc-if value="{{subErr}}" hint-placeholder-val="{{ false }}">
+<p role="alert" style="margin:0; font-weight:700; font-size:14px">Please enter a valid email address.</p>
+</sc-if>
+</form>
+</sc-if>
+<sc-if value="{{subOk}}" hint-placeholder-val="{{ false }}">
+<p role="status" style="margin:0; display:flex; gap:10px; align-items:center; padding:16px 20px; border-radius:18px; background:rgba(255,255,255,.7); font-weight:700; font-size:16px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>You're on the list. Look out for our next issue.</p>
+</sc-if>
+<p style="margin:0; font-size:14px; font-weight:600">We respect your privacy. Unsubscribe anytime.</p>
+</div>
+<div style="background:#FFFFFF; border:1px solid #DCEBE4; border-radius:32px; padding:clamp(28px, 4vw, 48px); display:flex; flex-direction:column; gap:20px">
+<p style="margin:0; font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#0B7A5C">Write for us · Partner with us</p>
+<h2 style="margin:0; font-size:clamp(30px, 3.4vw, 46px); line-height:1.04; letter-spacing:-.03em">Reach a health-conscious audience</h2>
+<p style="margin:0; color:#4E6B64; font-size:17px; line-height:1.6; flex-grow:1">We welcome high-quality guest articles and relevant sponsorships in fitness, nutrition and mental wellness. Health experts, writers and brands — let's talk.</p>
+<div style="display:flex; gap:12px; flex-wrap:wrap">
+<a href="https://healthcaremantra.in/contact-2/" class="hm-btn" style="display:flex; align-items:center; gap:10px; min-height:54px; padding:0 26px; border-radius:999px; background:#0B2A26; color:#FFFFFF; text-decoration:none; font-weight:800; font-size:16px">Get in touch<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="https://healthcaremantra.in/about-2/" class="hm-btn" style="display:flex; align-items:center; min-height:54px; padding:0 26px; border-radius:999px; border:1.5px solid #0B2A26; color:#0B2A26; text-decoration:none; font-weight:700; font-size:16px">About us</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer style="background:#041F1D; color:#D3E8E1">
+<div style="max-width:1280px; margin:0 auto; padding:72px 24px 40px; display:flex; flex-direction:column; gap:48px">
+<div style="display:flex; flex-wrap:wrap; gap:40px 64px; justify-content:space-between">
+<div style="flex:1 1 280px; min-width:0; display:flex; flex-direction:column; gap:14px; max-width:380px">
+<div style="display:flex; align-items:center; gap:10px">
+<svg width="38" height="38" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#0E3B36"></rect><path d="M18 9v18M9 18h18" stroke="{{accent}}" stroke-width="4" stroke-linecap="round"></path><path d="M22 10c4 0 6 2 6 6-4 0-6-2-6-6z" fill="#D4F66B"></path></svg>
+<span style="font-family:'Bricolage Grotesque','Manrope',sans-serif; font-weight:700; font-size:22px; color:#FFFFFF; letter-spacing:-.02em">Healthcare Mantra</span>
+</div>
+<p style="margin:0; font-size:16px; line-height:1.6">Your daily guide to better health — practical, responsible wellness content on fitness, nutrition and mental well-being.</p>
+</div>
+<nav aria-label="About" style="display:flex; flex-direction:column; gap:4px; min-width:160px">
+<p style="margin:0 0 8px; font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#8FD9BC">About</p>
+<a href="https://healthcaremantra.in/about-2/" style="color:#D3E8E1; text-decoration:none; padding:8px 0">About us</a>
+<a href="https://healthcaremantra.in/contact-2/" style="color:#D3E8E1; text-decoration:none; padding:8px 0">Contact</a>
+<a href="https://healthcaremantra.in/privacy-policy/" style="color:#D3E8E1; text-decoration:none; padding:8px 0">Privacy policy</a>
+<a href="#top" style="color:#D3E8E1; text-decoration:none; padding:8px 0">Medical disclaimer</a>
+<a href="#top" style="color:#D3E8E1; text-decoration:none; padding:8px 0">Advertising policy</a>
+</nav>
+<nav aria-label="Explore" style="display:flex; flex-direction:column; gap:4px; min-width:200px">
+<p style="margin:0 0 8px; font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#8FD9BC">Explore</p>
+<a href="https://healthcaremantra.in/category/fitness-exercise/" style="color:#D3E8E1; text-decoration:none; padding:8px 0">Fitness &amp; Exercise</a>
+<a href="https://healthcaremantra.in/category/nutrition-and-diet/" style="color:#D3E8E1; text-decoration:none; padding:8px 0">Nutrition &amp; Diet</a>
+<a href="https://healthcaremantra.in/category/mental-health-mindfulness/" style="color:#D3E8E1; text-decoration:none; padding:8px 0">Mental Health &amp; Mindfulness</a>
+<a href="https://healthcaremantra.in/category/health-wellness-tips/" style="color:#D3E8E1; text-decoration:none; padding:8px 0">Health &amp; Wellness Tips</a>
+<a href="#medicines" style="color:#D3E8E1; text-decoration:none; padding:8px 0">Medicine tracker</a>
+<a href="#review" style="color:#D3E8E1; text-decoration:none; padding:8px 0">Doctor review</a>
+</nav>
+<nav aria-label="Shop" style="display:flex; flex-direction:column; gap:4px; min-width:160px">
+<p style="margin:0 0 8px; font-size:13px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:#8FD9BC">Shop</p>
+<a href="#shop" style="color:#D3E8E1; text-decoration:none; padding:8px 0">Supplements</a>
+<a href="#shop" style="color:#D3E8E1; text-decoration:none; padding:8px 0">Nutrition</a>
+<a href="#shop" style="color:#D3E8E1; text-decoration:none; padding:8px 0">Fitness gear</a>
+<a href="#shop" style="color:#D3E8E1; text-decoration:none; padding:8px 0">Mindfulness</a>
+</nav>
+</div>
+<div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 24px; padding-top:24px; border-top:1px solid rgba(211,232,225,.16); font-size:14px; color:#A9C6BD">
+<span>© 2026 Healthcare Mantra. All rights reserved.</span>
+<span>For informational purposes only. Not a substitute for medical advice.</span>
+</div>
+</div>
+</footer>
+
+</div>
+</template>
+
+<script>
+/* ---------- Site settings ---------- */
+window.HM_SETTINGS = {
+  accent: '#3DDC97',  // brand accent; also try '#5EC8FF', '#FFB067' or '#C3B5FF'
+  motion: true        // set to false to switch off the 3D animations
+};
+</script>
+<script>
+/* ---------- Tiny template renderer ----------
+   Fills the <template id="hm-template"> markup:
+   {{path}} placeholders, <sc-for list="{{items}}" as="item"> loops,
+   <sc-if value="{{flag}}"> blocks and onClick / onChange / onSubmit /
+   onMouseMove / onMouseLeave handlers. DOM nodes are kept between
+   renders, so CSS transitions and the hero canvas keep running. */
+var HM_TOKEN = /\{\{\s*([^}]+?)\s*\}\}/g;
+var HM_WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
+
+function hmLookup(expr, scope) {
+  expr = String(expr).trim();
+  if (expr === 'true') return true;
+  if (expr === 'false') return false;
+  if (expr === 'null') return null;
+  if (/^-?\d+(\.\d+)?$/.test(expr)) return Number(expr);
+  if (/^'.*'$|^".*"$/.test(expr)) return expr.slice(1, -1);
+  var parts = expr.split('.'), v = scope;
+  for (var i = 0; i < parts.length; i++) {
+    if (v == null) return undefined;
+    v = v[parts[i]];
+  }
+  return v;
+}
+
+function hmInterp(str, scope) {
+  return str.replace(HM_TOKEN, function (_, e) {
+    var v = hmLookup(e, scope);
+    return v == null ? '' : String(v);
+  });
+}
+
+function hmHasToken(s) { return String(s).indexOf('{{') !== -1; }
+
+function hmInstantiate(tplNodes) {
+  var frag = document.createDocumentFragment(), ups = [], rms = [];
+  for (var i = 0; i < tplNodes.length; i++) frag.appendChild(hmBuild(tplNodes[i], ups, rms));
+  var nodes = Array.prototype.slice.call(frag.childNodes);
+  return {
+    frag: frag,
+    update: function (s) { for (var j = 0; j < ups.length; j++) ups[j](s); },
+    remove: function () {
+      rms.forEach(function (fn) { fn(); });
+      nodes.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+    }
+  };
+}
+
+function hmBuild(tn, ups, rms) {
+  if (tn.nodeType === 3) {
+    if (!hmHasToken(tn.data)) return document.createTextNode(tn.data);
+    var t = document.createTextNode(''), src = tn.data, last;
+    ups.push(function (s) { var v = hmInterp(src, s); if (v !== last) { t.data = v; last = v; } });
+    return t;
+  }
+  if (tn.nodeType !== 1) return document.createComment('');
+  if (tn.localName === 'sc-for') return hmBuildFor(tn, ups, rms);
+  if (tn.localName === 'sc-if') return hmBuildIf(tn, ups, rms);
+
+  var el = document.createElementNS(tn.namespaceURI, tn.localName);
+  Array.prototype.slice.call(tn.attributes).forEach(function (a) {
+    var name = a.name, val = a.value, isEvent = /^on[a-z]+$/.test(name);
+    if (!isEvent && name !== 'ref' && !hmHasToken(val)) {
+      if (a.namespaceURI) el.setAttributeNS(a.namespaceURI, name, val);
+      else el.setAttribute(name, val);
+      return;
+    }
+    if (isEvent) hmBindEvent(el, name.slice(2), val, ups);
+    else if (name === 'ref') hmBindRef(el, val, ups);
+    else hmBindAttr(el, name, val, ups);
+  });
+  for (var i = 0; i < tn.childNodes.length; i++) el.appendChild(hmBuild(tn.childNodes[i], ups, null));
+  return el;
+}
+
+function hmBindEvent(el, type, val, ups) {
+  var m = HM_WHOLE.exec(val);
+  if (!m) return;
+  var tag = el.localName;
+  if (type === 'change' && (tag === 'textarea' || (tag === 'input' && el.type !== 'checkbox' && el.type !== 'radio'))) type = 'input';
+  var current = null;
+  el.addEventListener(type, function (e) { if (typeof current === 'function') current(e); });
+  ups.push(function (s) { current = hmLookup(m[1], s); });
+}
+
+function hmBindRef(el, val, ups) {
+  var m = HM_WHOLE.exec(val), last = null;
+  if (!m) return;
+  ups.push(function (s) {
+    var fn = hmLookup(m[1], s);
+    if (typeof fn === 'function' && fn !== last) { last = fn; fn(el); }
+  });
+}
+
+function hmBindAttr(el, name, val, ups) {
+  var m = HM_WHOLE.exec(val), tag = el.localName, last;
+  var get = m ? function (s) { return hmLookup(m[1], s); } : function (s) { return hmInterp(val, s); };
+  if (name === 'value' && (tag === 'input' || tag === 'textarea' || tag === 'select')) {
+    ups.push(function (s) { var v = get(s); v = v == null ? '' : String(v); if (el.value !== v) el.value = v; });
+    return;
+  }
+  if (name === 'checked' && tag === 'input') {
+    ups.push(function (s) { var v = !!get(s); if (el.checked !== v) el.checked = v; });
+    return;
+  }
+  ups.push(function (s) {
+    var v = get(s), str = v == null ? '' : String(v);
+    if (str !== last) { el.setAttribute(name, str); last = str; }
+  });
+}
+
+function hmBuildFor(tn, ups, rms) {
+  var anchor = document.createComment('for');
+  var m = HM_WHOLE.exec(tn.getAttribute('list') || '');
+  var as = tn.getAttribute('as') || 'item';
+  var kids = Array.prototype.slice.call(tn.childNodes);
+  var items = [];
+  ups.push(function (s) {
+    var list = m ? hmLookup(m[1], s) : null;
+    if (!Array.isArray(list)) list = [];
+    for (var i = 0; i < list.length; i++) {
+      var sc = Object.create(s);
+      sc[as] = list[i];
+      sc.$index = i;
+      if (!items[i]) {
+        var inst = hmInstantiate(kids);
+        anchor.parentNode.insertBefore(inst.frag, anchor);
+        items[i] = inst;
+      }
+      items[i].update(sc);
+    }
+    while (items.length > list.length) items.pop().remove();
+  });
+  if (rms) rms.push(function () { while (items.length) items.pop().remove(); });
+  return anchor;
+}
+
+function hmBuildIf(tn, ups, rms) {
+  var anchor = document.createComment('if');
+  var m = HM_WHOLE.exec(tn.getAttribute('value') || '');
+  var kids = Array.prototype.slice.call(tn.childNodes);
+  var inst = null;
+  ups.push(function (s) {
+    var on = !!(m && hmLookup(m[1], s));
+    if (on) {
+      if (!inst) { inst = hmInstantiate(kids); anchor.parentNode.insertBefore(inst.frag, anchor); }
+      inst.update(s);
+    } else if (inst) { inst.remove(); inst = null; }
+  });
+  if (rms) rms.push(function () { if (inst) { inst.remove(); inst = null; } });
+  return anchor;
+}
+
+var hmApp = { comp: null, root: null, pending: false };
+
+function hmSchedule() {
+  if (hmApp.pending || !hmApp.root) return;
+  hmApp.pending = true;
+  Promise.resolve().then(function () { hmApp.pending = false; hmRender(); });
+}
+
+function hmRender() { hmApp.root.update(hmApp.comp.renderVals()); }
+
+class DCLogic {
+  constructor(props) { this.props = props || {}; this.state = {}; }
+  setState(patch) {
+    if (typeof patch === 'function') patch = patch(this.state, this.props);
+    if (patch) this.state = Object.assign({}, this.state, patch);
+    hmSchedule();
+  }
+  forceUpdate() { hmSchedule(); }
+}
+
+/* ---------- Page logic: content, tips, shop, tools, medicines, doctor review ---------- */
+class Component extends DCLogic {
+  constructor(...args) {
+    super(...args);
+    this.TODAY = this.ymd(new Date());
+    const T = this.TODAY;
+    const vitLog = {};
+    for (let k = 0; k <= 8; k++) vitLog[this.addDays(T, -3 - 7 * k)] = 1;
+    const omLog = {};
+    [-6, -5, -4, -2, -1].forEach((k) => { omLog[this.addDays(T, k)] = 1; });
+    this.DEF = {
+      cat: 'all', ring: 0, flipped: false,
+      shopCat: 'all', cart: {}, cartOpen: false,
+      mantra: 0,
+      breathOn: false, phase: 0, count: 4, round: 0, breathDone: false,
+      glasses: 0, goal: 8,
+      email: '', sub: '',
+      meds: [
+        { id: 'm1', name: 'Vitamin D3', dose: '1 sachet', freq: 'weekly', start: this.addDays(T, -59), course: 12, doctor: 'Dr. [Name]', reason: 'Low vitamin D levels', color: '#FFC27A', example: true, log: vitLog },
+        { id: 'm2', name: 'Omega-3', dose: '1 capsule', freq: 'daily', start: this.addDays(T, -21), course: 0, doctor: 'Dr. [Name]', reason: '', color: '#8EDCF0', example: true, log: omLog }
+      ],
+      medForm: { name: '', dose: '', freq: 'daily', start: T, course: '0', doctor: '', reason: '' },
+      medErr: '', medMsg: '',
+      goals: [
+        { id: 'g2', area: 'weight', text: 'Lose 4 kg in time for my sister’s wedding', weeks: 12, notes: '', meds: null, status: 'pending', note: '', reviewer: '', submitted: this.addDays(T, -1), reviewed: '' },
+        { id: 'g1', area: 'activity', text: 'Walk 8,000 steps a day', weeks: 8, notes: 'Desk job. Mild knee stiffness in the mornings.', meds: ['Vitamin D3 (1 sachet, once a week)'], status: 'approved', note: 'A sensible target. Build up gradually over the first two weeks and pick flat routes while your knees settle in.', reviewer: 'Dr. [Name]', submitted: this.addDays(T, -5), reviewed: this.addDays(T, -3) }
+      ],
+      goalForm: { area: 'activity', text: '', weeks: '8', notes: '', withMeds: true },
+      goalErr: '', goalSent: false,
+      reviewMode: 'member', drafts: {}, draftErr: {}
+    };
+    this._seq = 100;
+    this.MEDCOLORS = ['#FFC27A', '#C3B5FF', '#8EDCF0', '#D4F66B', '#F7B2CF'];
+    this.FREQ = { daily: 'once a day', twice: 'twice a day', weekly: 'once a week', asneeded: 'as needed' };
+    this.GOALAREAS = {
+      activity: { label: 'Activity', color: '#D4F66B' },
+      weight: { label: 'Weight', color: '#FFC27A' },
+      strength: { label: 'Strength', color: '#F7B2CF' },
+      sleep: { label: 'Sleep', color: '#C3B5FF' },
+      nutrition: { label: 'Nutrition', color: '#8EDCF0' }
+    };
+    this.GSTATUS = {
+      pending: { label: 'Awaiting review', bg: '#FFE2B8' },
+      approved: { label: 'Approved', bg: '#D4F66B' },
+      adjusted: { label: 'Changes suggested', bg: '#C3B5FF' }
+    };
+    this.state = Object.assign({}, this.DEF);
+
+    this.ICONS = {
+      fitness: 'M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12',
+      nutrition: 'M12 7c-3-2-7 0-7 5s3 9 5 9c1 0 1.5-.5 2-.5s1 .5 2 .5c2 0 5-4 5-9s-4-7-7-5zM12 7c0-2 1-4 3-4',
+      mind: 'M12 20c-4 0-8-3-8-7 3 0 6 2 8 5 2-3 5-5 8-5 0 4-4 7-8 7zM12 18c-2-3-2-8 0-12 2 4 2 9 0 12z',
+      wellness: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+      research: 'M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3M7.5 15h9'
+    };
+    this.CAT = {
+      fitness: { name: 'Fitness & Exercise', short: 'Fitness', color: '#D4F66B', url: 'https://healthcaremantra.in/category/fitness-exercise/' },
+      nutrition: { name: 'Nutrition & Diet', short: 'Nutrition', color: '#FFC27A', url: 'https://healthcaremantra.in/category/nutrition-and-diet/' },
+      mind: { name: 'Mental Health & Mindfulness', short: 'Mind', color: '#C3B5FF', url: 'https://healthcaremantra.in/category/mental-health-mindfulness/' },
+      wellness: { name: 'Health & Wellness Tips', short: 'Wellness', color: '#8EDCF0', url: 'https://healthcaremantra.in/category/health-wellness-tips/' },
+      research: { name: 'Research & Development', short: 'Research', color: '#F7B2CF', url: 'https://healthcaremantra.in/category/blog/' }
+    };
+    this.TIPCATS = [
+      { id: 'all', label: 'All tips' },
+      { id: 'fitness', label: 'Fitness' },
+      { id: 'nutrition', label: 'Nutrition' },
+      { id: 'mind', label: 'Mind' },
+      { id: 'wellness', label: 'Wellness' },
+      { id: 'research', label: 'Research' }
+    ];
+    this.TIPS = [
+      { cat: 'fitness', title: 'Take a 10-minute walk after meals', why: 'A short, easy stroll after eating gets you moving at a time most of us sit still.', steps: ['Set a gentle reminder after lunch and dinner', 'Keep the pace easy enough to chat', 'Take phone calls on your feet'] },
+      { cat: 'fitness', title: 'Never skip the warm-up', why: 'A few minutes of easy movement raises your body temperature and gets muscles and joints ready to work.', steps: ['Five minutes of brisk marching or easy cycling', 'Add leg swings and arm circles', 'Keep your first set lighter than the rest'] },
+      { cat: 'nutrition', title: 'Fill half your plate with vegetables', why: 'Vegetables bring fibre, colour and volume to a meal, leaving the rest for dal, protein and whole grains.', steps: ['Serve the sabzi or salad first', 'Keep chopped veggies ready in the fridge', 'Try one new vegetable each week'] },
+      { cat: 'nutrition', title: 'Start your morning with a glass of water', why: 'After a night without a drink, a glass first thing is one of the easiest hydration habits to build.', steps: ['Keep a bottle on your nightstand', 'Add lemon or mint if plain water bores you', 'Pair it with brushing your teeth'] },
+      { cat: 'nutrition', title: 'Put protein on your breakfast plate', why: 'A breakfast with some protein tends to feel more filling, which makes the long stretch to lunch easier.', steps: ['Try besan chilla, eggs, paneer or curd', 'Stir nuts or seeds into poha or oats', 'Prep a batch of sprouts for the week'] },
+      { cat: 'mind', title: 'Reset with box breathing', why: 'Slow, even breaths give a busy mind a simple rhythm to follow when stress spikes.', steps: ['Breathe in for four, hold for four', 'Breathe out for four, hold for four', 'Repeat four rounds — or use the orb below'] },
+      { cat: 'mind', title: 'Keep a steady sleep schedule', why: 'Going to bed and waking up at similar times helps your body clock settle into a rhythm.', steps: ['Wake at the same time, weekends too', 'Dim screens an hour before bed', 'Keep your room cool, dark and quiet'] },
+      { cat: 'wellness', title: 'Give your eyes the 20-20-20 break', why: 'Long screen sessions tire the eyes. Short breaks to look into the distance give them a rest.', steps: ['Every 20 minutes, look about 20 feet away', 'Hold your gaze there for 20 seconds', 'Blink fully — we blink less at screens'] },
+      { cat: 'research', title: 'Read health headlines with a pinch of salt', why: 'A single study rarely settles a question. What matters is where the overall evidence points.', steps: ['Check whether the study was done in people', 'Look for reviews, not one-off results', 'Notice who funded the research'] }
+    ];
+    this.AREAS = [
+      { cat: 'fitness', blurb: 'Simple ways to move more, warm up right and build strength at home.', delay: '0s' },
+      { cat: 'nutrition', blurb: 'Balanced Indian plates, smarter breakfasts and easy hydration habits.', delay: '-1.75s' },
+      { cat: 'mind', blurb: 'Breathing, sleep and small daily resets for a calmer mind.', delay: '-3.5s' },
+      { cat: 'research', blurb: 'Making sense of health news and what the evidence actually says.', delay: '-5.25s' }
+    ];
+    this.SHOPCATS = [
+      { id: 'all', label: 'All' },
+      { id: 'supplements', label: 'Supplements' },
+      { id: 'nutrition', label: 'Nutrition' },
+      { id: 'fitness', label: 'Fitness' },
+      { id: 'mind', label: 'Mindfulness' }
+    ];
+    this.SHOPLABEL = { supplements: 'Supplements', nutrition: 'Nutrition', fitness: 'Fitness', mind: 'Mindfulness' };
+    this.MANTRAS = ['Small steps, every day.', 'Move a little more than yesterday.', 'Eat the rainbow.', 'Breathe first, then decide.', 'Rest is part of the work.', 'Water first, then coffee.'];
+
+    const RAW = [
+      { id: 'multi', cat: 'supplements', name: 'Daily Multivitamin', desc: 'A once-a-day multivitamin to round out everyday meals.', shape: 'jar', bw: 92, bh: 118, lw: 62, lh: 30, rad: 24, body: '#3DDC97', lid: '#F4FBF7', band: '#FFFFFF', ink: '#0B2A26', label: 'MULTI', fs: 17, tint: '#DDF5EA', speed: 11 },
+      { id: 'protein', cat: 'nutrition', name: 'Plant Protein Blend', desc: 'Unflavoured pea and rice protein for shakes, smoothies and oats.', shape: 'jar', bw: 128, bh: 124, lw: 134, lh: 28, rad: 26, body: '#CDEB5E', lid: '#0B2A26', band: '#0B2A26', ink: '#CDEB5E', label: 'PLANT', fs: 24, tint: '#F0F8D8', speed: 13 },
+      { id: 'ashwa', cat: 'mind', name: 'Ashwagandha Capsules', desc: 'Root-extract capsules for your evening wind-down routine.', shape: 'jar', bw: 86, bh: 112, lw: 58, lh: 28, rad: 22, body: '#B6A4FF', lid: '#2A1F5C', band: '#2A1F5C', ink: '#EDE8FF', label: 'CALM', fs: 16, tint: '#ECE8FF', speed: 10 },
+      { id: 'tea', cat: 'mind', name: 'Herbal Sleep Tea', desc: 'Chamomile, tulsi and lemongrass — a caffeine-free cup before bed.', shape: 'box', bw: 110, bh: 130, bd: 64, body: '#FFB38A', tint: '#FFEADF', speed: 14 },
+      { id: 'mat', cat: 'fitness', name: 'Eco Yoga Mat', desc: 'A non-slip mat for home yoga, stretching and floor workouts.', shape: 'mat', bw: 210, bh: 68, rad: 34, body: '#2BB3A3', light: '#3BC5B4', stripe: '#D4F66B', tint: '#DCF3EF', speed: 5 },
+      { id: 'bottle', cat: 'fitness', name: 'Steel Water Bottle · 1 L', desc: 'An insulated bottle that makes the hydration habit easy to keep.', shape: 'jar', bw: 72, bh: 172, lw: 46, lh: 30, rad: 30, body: '#6FD6E8', lid: '#0B2A26', band: '#0B2A26', ink: '#FFFFFF', label: 'H2O', fs: 14, tint: '#DEF4F8', speed: 9, bandFrac: 0.3 }
+    ];
+    this.PRODUCTS = RAW.map((p) => this.buildProduct(p));
+    this.RX = this.buildProduct({ id: 'rx', cat: '', name: '', shape: 'jar', bw: 104, bh: 132, lw: 76, lh: 34, rad: 26, body: '#F5A25D', lid: '#FFFFFF', band: '#FFFFFF', ink: '#0B2A26', label: 'Rx', fs: 30, speed: 12, bandFrac: 0.46 });
+    this.DOCLAYERS = [];
+    for (let k = 1; k <= 10; k++) this.DOCLAYERS.push({ z: (-1.2 * k).toFixed(1), bg: this.mix('#C3B5FF', '#0B2A26', k === 10 ? 0.5 : 0.38) });
+
+    this._ptr = { x: 0, y: 0 };
+    this._rot = 0; this._tilt = 0; this._yaw = 0; this._last = 0;
+    this._raf = 0; this._canvas = null; this._breathTimer = 0;
+    this._still = false; this._reduced = false;
+    this._rgbA = [61, 220, 151];
+    this._dust = [];
+    for (let i = 0; i < 90; i++) {
+      this._dust.push({ x: Math.random() - 0.5, y: Math.random() - 0.5, z: Math.random() - 0.5, a: 0.25 + Math.random() * 0.75 });
+    }
+
+    this.setHeroCanvas = (el) => { this._canvas = el || null; if (el) this.startHelix(); };
+    this.heroMove = (e) => {
+      const el = e && e.currentTarget;
+      if (!el || !el.getBoundingClientRect) return;
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      this._ptr = { x: ((e.clientX - r.left) / r.width) * 2 - 1, y: ((e.clientY - r.top) / r.height) * 2 - 1 };
+    };
+    this.heroLeave = () => { this._ptr = { x: 0, y: 0 }; };
+    this.tiltMove = (e) => {
+      if (this._still || this._reduced) return;
+      const el = e && e.currentTarget;
+      if (!el || !el.getBoundingClientRect) return;
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform = 'perspective(1000px) rotateX(' + (-py * 9).toFixed(2) + 'deg) rotateY(' + (px * 11).toFixed(2) + 'deg) translateY(-6px)';
+    };
+    this.tiltLeave = (e) => { const el = e && e.currentTarget; if (el && el.style) el.style.transform = ''; };
+
+    this.toggleCart = () => this.setState({ cartOpen: !this.state.cartOpen });
+    this.closeCart = () => this.setState({ cartOpen: false });
+    this.nextMantra = () => this.setState({ mantra: (this.state.mantra + 1) % this.MANTRAS.length });
+    this.prevTip = () => this.stepTip(-1);
+    this.nextTip = () => this.stepTip(1);
+    this.toggleBreath = () => {
+      if (this.state.breathOn) {
+        this.stopBreath();
+        this.setState({ breathOn: false, phase: 0, count: 4, round: 0, breathDone: false });
+      } else {
+        this.stopBreath();
+        this.setState({ breathOn: true, phase: 0, count: 4, round: 1, breathDone: false });
+        this._breathTimer = setInterval(() => this.tickBreath(), 1000);
+      }
+    };
+    this.goalDown = () => { const g = Math.max(4, this.state.goal - 1); this.setState({ goal: g, glasses: Math.min(this.state.glasses, g) }); };
+    this.goalUp = () => this.setState({ goal: Math.min(12, this.state.goal + 1) });
+    this.resetWater = () => this.setState({ glasses: 0 });
+    this.onEmail = (e) => this.setState({ email: e && e.target ? e.target.value : '', sub: '' });
+    this.subscribe = (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      const v = String(this.state.email || '').trim();
+      const ok = v.indexOf('@') > 0 && v.lastIndexOf('.') > v.indexOf('@') + 1 && v.lastIndexOf('.') < v.length - 1 && v.indexOf(' ') < 0;
+      this.setState({ sub: ok ? 'ok' : 'err' });
+    };
+
+    this.field = (formKey, key, isCheck) => (e) => {
+      const t = e && e.target;
+      const v = t ? (isCheck ? !!t.checked : t.value) : '';
+      const next = Object.assign({}, this.state[formKey]);
+      next[key] = v;
+      const upd = {};
+      upd[formKey] = next;
+      if (formKey === 'medForm') { upd.medErr = ''; upd.medMsg = ''; }
+      if (formKey === 'goalForm') { upd.goalErr = ''; upd.goalSent = false; }
+      this.setState(upd);
+    };
+    this.medName = this.field('medForm', 'name');
+    this.medDose = this.field('medForm', 'dose');
+    this.medFreq = this.field('medForm', 'freq');
+    this.medStart = this.field('medForm', 'start');
+    this.medCourse = this.field('medForm', 'course');
+    this.medDoctor = this.field('medForm', 'doctor');
+    this.medReason = this.field('medForm', 'reason');
+    this.goalText = this.field('goalForm', 'text');
+    this.goalWeeks = this.field('goalForm', 'weeks');
+    this.goalNotes = this.field('goalForm', 'notes');
+    this.goalWithMeds = this.field('goalForm', 'withMeds', true);
+
+    this.addMed = (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      const f = this.state.medForm || {};
+      const name = String(f.name || '').trim();
+      if (!name) { this.setState({ medErr: 'Add the medicine name to continue.', medMsg: '' }); return; }
+      const meds = this.state.meds || [];
+      const med = {
+        id: 'm' + (this._seq++), name: name, dose: String(f.dose || '').trim(), freq: f.freq || 'daily',
+        start: f.start || this.TODAY, course: parseInt(f.course, 10) || 0,
+        doctor: String(f.doctor || '').trim(), reason: String(f.reason || '').trim(),
+        color: this.MEDCOLORS[meds.length % this.MEDCOLORS.length], example: false, log: {}
+      };
+      this.setState({
+        meds: [med].concat(meds),
+        medForm: { name: '', dose: '', freq: 'daily', start: this.TODAY, course: '0', doctor: '', reason: '' },
+        medErr: '', medMsg: name + ' added to your tracker.'
+      });
+    };
+
+    this.showMember = () => this.setState({ reviewMode: 'member' });
+    this.showDoctor = () => this.setState({ reviewMode: 'doctor', goalSent: false });
+
+    this.submitGoal = (e) => {
+      if (e && e.preventDefault) e.preventDefault();
+      const f = this.state.goalForm || {};
+      const text = String(f.text || '').trim();
+      if (!text) { this.setState({ goalErr: 'Describe your goal so the doctor knows what to review.', goalSent: false }); return; }
+      const meds = (this.state.meds || []).map((m) => m.name + ' (' + [m.dose, this.FREQ[m.freq]].filter(Boolean).join(', ') + ')');
+      const goal = {
+        id: 'g' + (this._seq++), area: f.area || 'activity', text: text, weeks: parseInt(f.weeks, 10) || 8,
+        notes: String(f.notes || '').trim(), meds: f.withMeds ? meds : null,
+        status: 'pending', note: '', reviewer: '', submitted: this.TODAY, reviewed: ''
+      };
+      this.setState({
+        goals: [goal].concat(this.state.goals || []),
+        goalForm: { area: f.area || 'activity', text: '', weeks: '8', notes: '', withMeds: true },
+        goalErr: '', goalSent: true
+      });
+    };
+  }
+
+  ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+
+  parseYmd(str) { const p = String(str || '').split('-').map(Number); return { y: p[0] || 1970, m: (p[1] || 1) - 1, d: p[2] || 1 }; }
+
+  addDays(str, n) { const p = this.parseYmd(str); return this.ymd(new Date(p.y, p.m, p.d + n)); }
+
+  daysBetween(a, b) { const p = this.parseYmd(a), q = this.parseYmd(b); return Math.round((Date.UTC(q.y, q.m, q.d) - Date.UTC(p.y, p.m, p.d)) / 86400000); }
+
+  weekday(str, long) {
+    const p = this.parseYmd(str);
+    const i = new Date(p.y, p.m, p.d).getDay();
+    return (long ? ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'])[i];
+  }
+
+  niceDate(str) {
+    const p = this.parseYmd(str);
+    return p.d + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][p.m];
+  }
+
+  rel(str) {
+    if (!str) return '';
+    const d = this.daysBetween(str, this.TODAY);
+    if (d <= 0) return 'today';
+    if (d === 1) return 'yesterday';
+    return d + ' days ago';
+  }
+
+  logDose(id) {
+    const T = this.TODAY;
+    const meds = (this.state.meds || []).map((m) => {
+      if (m.id !== id) return m;
+      const log = Object.assign({}, m.log || {});
+      const c = log[T] || 0;
+      let next;
+      if (m.freq === 'twice') next = (c + 1) % 3;
+      else if (m.freq === 'asneeded') next = c + 1;
+      else next = c >= 1 ? 0 : 1;
+      if (next) log[T] = next; else delete log[T];
+      return Object.assign({}, m, { log: log });
+    });
+    this.setState({ meds: meds, medMsg: '' });
+  }
+
+  removeMed(id) {
+    this.setState({ meds: (this.state.meds || []).filter((m) => m.id !== id), medMsg: '' });
+  }
+
+  setGoalArea(area) {
+    this.setState({ goalForm: Object.assign({}, this.state.goalForm, { area: area }), goalSent: false });
+  }
+
+  setDraft(id, e) {
+    const drafts = Object.assign({}, this.state.drafts || {});
+    drafts[id] = e && e.target ? e.target.value : '';
+    const errs = Object.assign({}, this.state.draftErr || {});
+    errs[id] = false;
+    this.setState({ drafts: drafts, draftErr: errs });
+  }
+
+  review(id, decision) {
+    const note = String((this.state.drafts || {})[id] || '').trim();
+    if (decision === 'adjusted' && !note) {
+      const errs = Object.assign({}, this.state.draftErr || {});
+      errs[id] = true;
+      this.setState({ draftErr: errs });
+      return;
+    }
+    const goals = (this.state.goals || []).map((g) => g.id === id ? Object.assign({}, g, { status: decision, note: note, reviewer: 'Dr. [Name]', reviewed: this.TODAY }) : g);
+    const drafts = Object.assign({}, this.state.drafts || {});
+    delete drafts[id];
+    this.setState({ goals: goals, drafts: drafts });
+  }
+
+  componentDidMount() {
+    try { this._reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (err) { this._reduced = false; }
+    if (!this._canvas) { try { this._canvas = document.getElementById('hm-helix'); } catch (err) { this._canvas = null; } }
+    this.startHelix();
+  }
+
+  componentWillUnmount() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+    this._raf = 0;
+    this.stopBreath();
+  }
+
+  mod(a, n) { return ((a % n) + n) % n; }
+
+  hexToRgb(hex) {
+    const h = String(hex || '').replace('#', '');
+    if (h.length !== 6) return [61, 220, 151];
+    const v = parseInt(h, 16);
+    if (isNaN(v)) return [61, 220, 151];
+    return [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+  }
+
+  mix(a, b, t) {
+    const x = this.hexToRgb(a), y = this.hexToRgb(b);
+    const c = x.map((v, i) => Math.round(v + (y[i] - v) * t));
+    return '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
+  }
+
+  rgba(hex, a) { const c = this.hexToRgb(hex); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+
+  buildProduct(p) {
+    const o = Object.assign({}, p);
+    o.isJar = p.shape === 'jar'; o.isBox = p.shape === 'box'; o.isMat = p.shape === 'mat';
+    o.catLabel = this.SHOPLABEL[p.cat] || '';
+    o.dot = p.body;
+    o.strips = []; o.faces = [];
+    if (o.isJar) {
+      const N = 16, r = p.bw / 2, w = (2 * Math.PI * r / N) * 1.12;
+      o.totalH = p.lh + p.bh; o.lwh = p.lw / 2;
+      o.bandH = Math.round(p.bh * (p.bandFrac || 0.42));
+      o.bandY = p.lh + Math.round((p.bh - o.bandH) / 2);
+      o.lidDark = this.mix(p.lid, '#000000', 0.28);
+      o.lidLight = this.mix(p.lid, '#FFFFFF', 0.45);
+      const L = p.label.split('');
+      const emb = this.mod(Math.round((L.length - 1) / 2 + N / 2), N);
+      for (let i = 0; i < N; i++) {
+        o.strips.push({ deg: (i * 360 / N).toFixed(2), r: r.toFixed(2), w: w.toFixed(2), wh: (w / 2).toFixed(2), bg: p.band, ink: p.ink, ch: i < L.length ? L[i] : (i === emb ? '+' : ''), fs: p.fs });
+      }
+    }
+    if (o.isMat) {
+      const N = 16, r = p.bh / 2, w = (2 * Math.PI * r / N) * 1.12;
+      o.totalH = p.bh; o.inset = Math.round(r * 0.55);
+      o.endW = Math.round(p.bh * 0.42); o.endH = Math.round(p.bh * 0.78); o.endHh = Math.round(o.endH / 2);
+      for (let i = 0; i < N; i++) {
+        o.strips.push({ deg: (i * 360 / N).toFixed(2), r: r.toFixed(2), w: w.toFixed(2), wh: (w / 2).toFixed(2), bg: i % 4 === 0 ? p.stripe : (i % 2 ? p.light : p.body) });
+      }
+    }
+    if (o.isBox) {
+      const W = p.bw, H = p.bh, D = p.bd;
+      o.totalH = H;
+      const side = this.mix(p.body, '#7A2E0E', 0.18), side2 = this.mix(p.body, '#7A2E0E', 0.3);
+      const top = this.mix(p.body, '#FFFFFF', 0.3), bot = this.mix(p.body, '#7A2E0E', 0.4);
+      const ink = '#4A1F0A';
+      const face = (w, h, tf, bg, t1, t2, fs) => ({ w: w, h: h, hw: w / 2, hh: h / 2, tf: tf, bg: bg, ink: ink, t1: t1, t2: t2, fs: fs });
+      o.faces = [
+        face(W, H, 'translateZ(' + D / 2 + 'px)', p.body, 'SLEEP', 'HERBAL TEA', 28),
+        face(W, H, 'rotateY(180deg) translateZ(' + D / 2 + 'px)', p.body, 'TEA', 'CAFFEINE-FREE', 30),
+        face(D, H, 'rotateY(90deg) translateZ(' + W / 2 + 'px)', side, '+', '', 24),
+        face(D, H, 'rotateY(-90deg) translateZ(' + W / 2 + 'px)', side2, '+', '', 24),
+        face(W, D, 'rotateX(90deg) translateZ(' + H / 2 + 'px)', top, '', '', 12),
+        face(W, D, 'rotateX(-90deg) translateZ(' + H / 2 + 'px)', bot, '', '', 12)
+      ];
+    }
+    o.floorW = Math.round(p.bw * 0.9); o.floorWh = Math.round(o.floorW / 2);
+    return o;
+  }
+
+  goTo(target) {
+    const n = this.TIPS.length;
+    const f = this.mod(this.state.ring, n);
+    let d = target - f;
+    if (d > n / 2) d -= n;
+    if (d < -n / 2) d += n;
+    this.setState({ ring: this.state.ring + d, flipped: false });
+  }
+
+  stepTip(dir) {
+    const n = this.TIPS.length, cat = this.state.cat;
+    const f = this.mod(this.state.ring, n);
+    for (let k = 1; k <= n; k++) {
+      const idx = this.mod(f + dir * k, n);
+      if (cat === 'all' || this.TIPS[idx].cat === cat) {
+        this.setState({ ring: this.state.ring + dir * k, flipped: false });
+        return;
+      }
+    }
+  }
+
+  setCat(cat) {
+    const n = this.TIPS.length;
+    if (cat === 'all') { this.setState({ cat: 'all', flipped: false }); return; }
+    const f = this.mod(this.state.ring, n);
+    let best = null;
+    for (let i = 0; i < n; i++) {
+      if (this.TIPS[i].cat !== cat) continue;
+      let d = i - f;
+      if (d > n / 2) d -= n;
+      if (d < -n / 2) d += n;
+      if (best === null || Math.abs(d) < Math.abs(best)) best = d;
+    }
+    this.setState({ cat: cat, ring: this.state.ring + (best || 0), flipped: false });
+  }
+
+  activate(i) {
+    const n = this.TIPS.length;
+    if (i === this.mod(this.state.ring, n)) this.setState({ flipped: !this.state.flipped });
+    else this.goTo(i);
+  }
+
+  addToCart(id) {
+    const cart = Object.assign({}, this.state.cart || {});
+    cart[id] = (cart[id] || 0) + 1;
+    this.setState({ cart: cart });
+  }
+
+  removeFromCart(id) {
+    const cart = Object.assign({}, this.state.cart || {});
+    delete cart[id];
+    this.setState({ cart: cart });
+  }
+
+  stopBreath() { if (this._breathTimer) { clearInterval(this._breathTimer); this._breathTimer = 0; } }
+
+  tickBreath() {
+    const st = this.state;
+    if (!st.breathOn) { this.stopBreath(); return; }
+    if (st.count > 1) { this.setState({ count: st.count - 1 }); return; }
+    const phase = (st.phase + 1) % 4;
+    let round = st.round;
+    if (phase === 0) {
+      round += 1;
+      if (round > 4) {
+        this.stopBreath();
+        this.setState({ breathOn: false, phase: 0, count: 4, round: 4, breathDone: true });
+        return;
+      }
+    }
+    this.setState({ phase: phase, count: 4, round: round });
+  }
+
+  startHelix() {
+    if (this._raf || !this._canvas || typeof requestAnimationFrame !== 'function') return;
+    const loop = (t) => {
+      this._raf = requestAnimationFrame(loop);
+      try { this.drawHelix(t); } catch (err) { this._drawErr = err; }
+    };
+    this._raf = requestAnimationFrame(loop);
+  }
+
+  drawHelix(t) {
+    const c = this._canvas;
+    if (!c || !c.getContext) return;
+    const w = c.clientWidth, h = c.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = Math.round(w * dpr), H = Math.round(h * dpr);
+    if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    const ctx = c.getContext('2d');
+    if (!ctx) return;
+    const dt = this._last ? Math.min(t - this._last, 50) : 16;
+    this._last = t;
+    const moving = !this._still && !this._reduced;
+    if (moving) this._rot += dt * 0.00042;
+    const tx = moving ? this._ptr.y * 0.35 : 0;
+    const ty = moving ? this._ptr.x * 0.8 : 0;
+    this._tilt += (tx - this._tilt) * 0.05;
+    this._yaw += (ty - this._yaw) * 0.05;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, w, h);
+
+    const cx = w / 2, cy = h / 2;
+    const A = this._rgbA, B = [212, 246, 107];
+    const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(w, h) * 0.45);
+    glow.addColorStop(0, 'rgba(' + A[0] + ',' + A[1] + ',' + A[2] + ',0.16)');
+    glow.addColorStop(1, 'rgba(' + A[0] + ',' + A[1] + ',' + A[2] + ',0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, h);
+
+    const R = Math.min(w * 0.2, 120), Hh = h * 0.82, f = 700;
+    const lean = -0.42, cl = Math.cos(lean), sl = Math.sin(lean);
+    const ct = Math.cos(this._tilt), st = Math.sin(this._tilt);
+    const proj = (x, y, z) => {
+      const y1 = y * ct - z * st, z1 = y * st + z * ct;
+      const x2 = x * cl - y1 * sl, y2 = x * sl + y1 * cl;
+      const k = f / (f + z1);
+      return { x: cx + x2 * k, y: cy + y2 * k, z: z1, k: k };
+    };
+
+    ctx.globalCompositeOperation = 'lighter';
+    const rd = this._rot * 0.35 + this._yaw * 0.5, cd = Math.cos(rd), sd = Math.sin(rd);
+    for (let i = 0; i < this._dust.length; i++) {
+      const d = this._dust[i];
+      const x = d.x * cd - d.z * sd, z = d.x * sd + d.z * cd;
+      const p = proj(x * w, d.y * h, z * w * 0.8);
+      const a = Math.max(0, Math.min(1, 0.6 - p.z / (w * 1.3))) * d.a * 0.6;
+      ctx.fillStyle = 'rgba(234,247,241,' + a.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0.4, 1.2 * p.k), 0, 6.2832); ctx.fill();
+    }
+
+    const N = 70, turns = 2.3, rot = this._rot + this._yaw;
+    const pts = [];
+    for (let i = 0; i < N; i++) {
+      const s = i / (N - 1);
+      const y = (s - 0.5) * Hh;
+      const ang = s * turns * 6.2832 + rot;
+      const xa = Math.cos(ang) * R, za = Math.sin(ang) * R;
+      const pa = proj(xa, y, za), pb = proj(-xa, y, -za);
+      const fade = Math.pow(Math.sin(s * Math.PI), 0.6);
+      if (i % 3 === 0) {
+        const ra = 0.13 * fade;
+        ctx.strokeStyle = 'rgba(234,247,241,' + ra.toFixed(3) + ')';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(pa.x, pa.y); ctx.lineTo(pb.x, pb.y); ctx.stroke();
+        for (let m = 1; m < 4; m++) {
+          const u = m / 4;
+          const pm = proj(xa + (-xa - xa) * u, y, za + (-za - za) * u);
+          ctx.fillStyle = 'rgba(234,247,241,' + (0.3 * fade).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(pm.x, pm.y, 1.3 * pm.k, 0, 6.2832); ctx.fill();
+        }
+      }
+      pts.push({ p: pa, c: A, f: fade });
+      pts.push({ p: pb, c: B, f: fade });
+    }
+    pts.sort((m, n) => n.p.z - m.p.z);
+    for (let i = 0; i < pts.length; i++) {
+      const q = pts[i], p = q.p;
+      const depth = Math.max(0, Math.min(1, 1 - (p.z + R) / (2 * R)));
+      const a = (0.3 + 0.7 * depth) * q.f;
+      const rad = (2.2 + 2.6 * depth) * p.k;
+      ctx.fillStyle = 'rgba(' + q.c[0] + ',' + q.c[1] + ',' + q.c[2] + ',' + (a * 0.14).toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(p.x, p.y, rad * 3.2, 0, 6.2832); ctx.fill();
+      ctx.fillStyle = 'rgba(' + q.c[0] + ',' + q.c[1] + ',' + q.c[2] + ',' + a.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(p.x, p.y, rad, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  renderVals() {
+    const s = Object.assign({}, this.DEF, this.state || {});
+    const accent = this.props.accent ?? '#3DDC97';
+    const motion = this.props.motion ?? true;
+    this._still = motion === false;
+    this._rgbA = this.hexToRgb(accent);
+    const CAT = this.CAT, TIPS = this.TIPS, n = TIPS.length;
+
+    // tips ring
+    const stepDeg = 360 / n, cardW = 300;
+    const radius = Math.round((cardW / 2) / Math.tan(Math.PI / n) + 24);
+    const f = this.mod(s.ring, n);
+    const ringTips = TIPS.map((t, i) => {
+      let d = Math.abs(i - f); d = Math.min(d, n - d);
+      const match = s.cat === 'all' || t.cat === s.cat;
+      let op = d === 0 ? 1 : d === 1 ? 0.85 : d === 2 ? 0.55 : 0.3;
+      if (!match) op = Math.min(op, 0.22);
+      const front = i === f;
+      return {
+        deg: (i * stepDeg).toFixed(2), r: radius, op: op,
+        flip: front && s.flipped ? 180 : 0,
+        num: String(i + 1).padStart(2, '0'),
+        color: CAT[t.cat].color, catName: CAT[t.cat].short, icon: this.ICONS[t.cat], url: CAT[t.cat].url,
+        title: t.title, why: t.why,
+        steps: t.steps.map((x, j) => ({ n: j + 1, text: x })),
+        cta: front ? 'How to do it' : 'Bring to front',
+        tab: front && !s.flipped ? 0 : -1,
+        backTab: front && s.flipped ? 0 : -1,
+        activate: () => this.activate(i),
+        flipBack: () => this.setState({ flipped: false })
+      };
+    });
+    const tipPager = [];
+    TIPS.forEach((t, i) => {
+      if (s.cat !== 'all' && t.cat !== s.cat) return;
+      const cur = i === f;
+      tipPager.push({ num: String(i + 1).padStart(2, '0'), label: 'Tip ' + (i + 1) + ': ' + t.title, current: cur ? 'true' : 'false', bg: cur ? '#0B2A26' : '#FFFFFF', ink: cur ? '#FFFFFF' : '#0B2A26', border: cur ? '#0B2A26' : '#C6DDD3', pick: () => this.goTo(i) });
+    });
+    const tipCats = this.TIPCATS.map((c) => {
+      const on = s.cat === c.id;
+      return { label: c.label, pressed: on, bg: on ? '#0B2A26' : '#FFFFFF', ink: on ? '#FFFFFF' : '#0B2A26', border: on ? '#0B2A26' : '#C6DDD3', pick: () => this.setCat(c.id) };
+    });
+    const tipCounter = 'Tip ' + (f + 1) + ' of ' + n;
+
+    // focus areas
+    const areas = this.AREAS.map((a) => {
+      const c = CAT[a.cat];
+      const count = TIPS.filter((t) => t.cat === a.cat).length;
+      const deep = this.mix(c.color, '#0B2A26', 0.38);
+      const layers = [];
+      for (let k = 1; k <= 10; k++) layers.push({ z: (-1.2 * k).toFixed(1), bg: k === 10 ? this.mix(c.color, '#0B2A26', 0.5) : deep });
+      return {
+        name: c.name, blurb: a.blurb, color: c.color, icon: this.ICONS[a.cat], delay: a.delay, layers: layers,
+        countLabel: 'Explore ' + count + (count === 1 ? ' tip' : ' tips'),
+        pick: () => this.setCat(a.cat),
+        tilt: this.tiltMove, untilt: this.tiltLeave
+      };
+    });
+
+    // shop
+    const cart = s.cart || {};
+    const shopCats = this.SHOPCATS.map((c) => {
+      const on = s.shopCat === c.id;
+      return { label: c.label, pressed: on, bg: on ? '#0B2A26' : '#FFFFFF', ink: on ? '#FFFFFF' : '#0B2A26', border: on ? '#0B2A26' : '#C6DDD3', pick: () => this.setState({ shopCat: c.id }) };
+    });
+    const products = this.PRODUCTS.filter((p) => s.shopCat === 'all' || p.cat === s.shopCat).map((p) => {
+      const q = cart[p.id] || 0;
+      return Object.assign({}, p, {
+        inCart: q > 0, notInCart: q === 0,
+        btnText: q > 0 ? 'Added · ' + q : 'Add to cart',
+        btnBg: q > 0 ? '#0B2A26' : '#FFFFFF', btnInk: q > 0 ? '#FFFFFF' : '#0B2A26',
+        addLabel: 'Add ' + p.name + ' to cart' + (q > 0 ? ' (' + q + ' in cart)' : ''),
+        add: () => this.addToCart(p.id),
+        tilt: this.tiltMove, untilt: this.tiltLeave
+      });
+    });
+    const cartItems = this.PRODUCTS.filter((p) => (cart[p.id] || 0) > 0).map((p) => ({
+      name: p.name, qty: '× ' + cart[p.id], color: p.dot,
+      remove: () => this.removeFromCart(p.id), removeLabel: 'Remove ' + p.name
+    }));
+    const cartCount = this.PRODUCTS.reduce((m, p) => m + (cart[p.id] || 0), 0);
+
+    // breathing
+    const phases = ['Breathe in', 'Hold', 'Breathe out', 'Hold'];
+    const scales = [1, 1, 0.62, 0.62];
+    const breathLabel = s.breathOn ? phases[s.phase] : (s.breathDone ? 'Four rounds done' : 'Ready when you are');
+    const breathSub = s.breathOn ? 'Round ' + s.round + ' of 4' : (s.breathDone ? 'Notice how you feel. Go again any time.' : 'Press start and follow the orb.');
+
+    // hydration
+    const glassList = [];
+    for (let i = 0; i < s.goal; i++) {
+      const filled = i < s.glasses;
+      glassList.push({
+        label: 'Glass ' + (i + 1) + (filled ? ', logged' : ''), pressed: filled,
+        fill: filled ? '#6FD6E8' : 'transparent', border: filled ? '#6FD6E8' : 'rgba(234,247,241,.25)',
+        pick: () => this.setState({ glasses: s.glasses === i + 1 ? i : i + 1 })
+      });
+    }
+    const left = s.goal - s.glasses;
+    const hydroStatus = left <= 0 ? 'Goal reached — keep sipping when you feel thirsty.' : left + (left === 1 ? ' glass' : ' glasses') + ' to go today.';
+
+    // medicine tracker
+    const T = this.TODAY;
+    const meds = s.meds || [];
+    let dueCount = 0;
+    const medCards = meds.map((m) => {
+      const log = m.log || {};
+      const days = this.daysBetween(m.start, T);
+      const c = log[T] || 0;
+      let sinceLabel;
+      if (days < 0) sinceLabel = 'Starts in ' + (-days) + (days === -1 ? ' day' : ' days');
+      else if (days === 0) sinceLabel = 'Started today';
+      else if (days < 14) sinceLabel = 'Taking for ' + days + (days === 1 ? ' day' : ' days');
+      else if (days < 63) sinceLabel = 'Taking for ' + Math.floor(days / 7) + ' weeks';
+      else sinceLabel = 'Taking for ' + Math.floor(days / 30) + ' months';
+
+      let courseLabel, courseRight, coursePct = 0;
+      const hasCourse = m.course > 0;
+      if (hasCourse) {
+        const total = m.course * 7, d = Math.max(0, days);
+        coursePct = Math.round(Math.min(d / total, 1) * 100);
+        if (days < 0) { courseLabel = m.course + '-week course'; courseRight = 'Starts ' + this.niceDate(m.start); }
+        else if (d >= total) { courseLabel = 'Course complete'; courseRight = 'Ended ' + this.niceDate(this.addDays(m.start, total)); }
+        else { courseLabel = 'Week ' + (Math.floor(d / 7) + 1) + ' of ' + m.course; courseRight = (total - d) + (total - d === 1 ? ' day left' : ' days left'); }
+      } else { courseLabel = 'Ongoing'; courseRight = 'No end date set'; }
+
+      let status, isDue = false, done = false, btnText;
+      if (m.freq === 'twice') {
+        done = c >= 2; isDue = !done;
+        status = done ? 'Both doses done today' : c + ' of 2 doses today';
+        btnText = c === 0 ? 'Log dose 1 of 2' : (c === 1 ? 'Log dose 2 of 2' : 'Both taken · Undo');
+      } else if (m.freq === 'weekly') {
+        const past = Object.keys(log).filter((k) => k <= T).sort();
+        const last = past.length ? past[past.length - 1] : null;
+        const gap = last ? this.daysBetween(last, T) : null;
+        done = c >= 1;
+        if (done) status = 'Taken today · next due ' + this.weekday(this.addDays(T, 7));
+        else if (gap === null) status = 'Due — log your first dose';
+        else if (gap < 7) status = 'Next due ' + this.weekday(this.addDays(last, 7)) + ' · in ' + (7 - gap) + (7 - gap === 1 ? ' day' : ' days');
+        else status = 'Due now';
+        isDue = !done && (gap === null || gap >= 7);
+        btnText = done ? 'Taken · Undo' : 'Log this week’s dose';
+      } else if (m.freq === 'asneeded') {
+        status = c ? 'Logged ' + c + (c === 1 ? ' dose' : ' doses') + ' today' : 'Take only as directed';
+        btnText = 'Log a dose';
+      } else {
+        done = c >= 1; isDue = !done;
+        status = done ? 'Done for today' : 'Due today';
+        btnText = done ? 'Taken · Undo' : 'Mark today’s dose taken';
+      }
+      if (days < 0) { isDue = false; status = 'Not started yet'; }
+      if (isDue) dueCount++;
+
+      const target = m.freq === 'twice' ? 2 : 1;
+      const half = this.mix(m.color, '#FFFFFF', 0.55);
+      const dayCells = [];
+      for (let k = 6; k >= 0; k--) {
+        const ds = this.addDays(T, -k);
+        const n2 = log[ds] || 0;
+        const full = n2 >= target, part = n2 > 0 && !full;
+        dayCells.push({
+          wd: k === 0 ? 'Today' : this.weekday(ds),
+          mark: full ? '✓' : (part ? '½' : ''),
+          bg: full ? m.color : (part ? half : '#FFFFFF'),
+          border: k === 0 ? '#0B2A26' : '#DCEBE4',
+          aria: (k === 0 ? 'Today' : this.weekday(ds, true)) + ': ' + (n2 ? n2 + (n2 === 1 ? ' dose logged' : ' doses logged') : 'nothing logged')
+        });
+      }
+      return {
+        name: m.name, example: !!m.example, color: m.color, shade: this.mix(m.color, '#0B2A26', 0.3),
+        doseLine: [m.dose, this.FREQ[m.freq]].filter(Boolean).join(' · ').replace(/^./, (ch) => ch.toUpperCase()),
+        sinceLabel: sinceLabel,
+        doctorLabel: m.doctor ? 'Prescribed by ' + m.doctor : 'Prescriber not added',
+        hasReason: !!m.reason, reasonLabel: 'For: ' + m.reason,
+        hasCourse: hasCourse, courseLabel: courseLabel, courseRight: courseRight, coursePct: coursePct, bar: this.mix(m.color, '#0B2A26', 0.35),
+        status: status, statusColor: isDue ? '#9A4A00' : (done ? '#0B7A5C' : '#4E6B64'),
+        btnText: btnText, btnBg: done ? '#FFFFFF' : '#0B2A26', btnInk: done ? '#0B2A26' : '#FFFFFF',
+        days: dayCells,
+        log: () => this.logDose(m.id),
+        remove: () => this.removeMed(m.id), removeLabel: 'Remove ' + m.name
+      };
+    });
+
+    // doctor review
+    const goals = s.goals || [];
+    const drafts = s.drafts || {}, draftErr = s.draftErr || {};
+    const decorateGoal = (g) => {
+      const a = this.GOALAREAS[g.area] || this.GOALAREAS.activity;
+      const st = this.GSTATUS[g.status] || this.GSTATUS.pending;
+      return {
+        text: g.text, areaLabel: a.label, areaColor: a.color,
+        weeksLabel: g.weeks >= 24 ? '6 months' : g.weeks + ' weeks',
+        statusLabel: st.label, statusBg: st.bg,
+        submittedLabel: 'Submitted ' + this.rel(g.submitted),
+        reviewed: g.status !== 'pending', pending: g.status === 'pending',
+        reviewer: g.reviewer || 'Dr. [Name]', reviewedLabel: 'Reviewed ' + this.rel(g.reviewed),
+        note: g.note || 'Approved as submitted.',
+        hasMeds: !!(g.meds && g.meds.length)
+      };
+    };
+    const pendingGoals = goals.filter((g) => g.status === 'pending');
+    const queue = pendingGoals.map((g) => Object.assign(decorateGoal(g), {
+      fieldId: 'doc-note-' + g.id,
+      draft: drafts[g.id] || '', err: !!draftErr[g.id],
+      onDraft: (e) => this.setDraft(g.id, e),
+      approve: () => this.review(g.id, 'approved'),
+      adjust: () => this.review(g.id, 'adjusted'),
+      notesText: g.notes || 'None shared',
+      medsText: g.meds ? (g.meds.length ? g.meds.join(', ') : 'No medicines listed') : 'Not shared'
+    }));
+    const reviewedList = goals.filter((g) => g.status !== 'pending').map(decorateGoal);
+    const gf = s.goalForm || {};
+    const goalAreas = Object.keys(this.GOALAREAS).map((id) => {
+      const on = gf.area === id;
+      return { label: this.GOALAREAS[id].label, pressed: on, bg: on ? '#0B2A26' : '#FFFFFF', ink: on ? '#FFFFFF' : '#0B2A26', border: on ? '#0B2A26' : '#C6DDD3', pick: () => this.setGoalArea(id) };
+    });
+    const memberView = s.reviewMode !== 'doctor';
+
+    return {
+      rx: this.RX,
+      medForm: s.medForm, medName: this.medName, medDose: this.medDose, medFreq: this.medFreq, medStart: this.medStart,
+      medCourse: this.medCourse, medDoctor: this.medDoctor, medReason: this.medReason, addMed: this.addMed,
+      medErr: s.medErr, medHasErr: !!s.medErr, medMsg: s.medMsg, medHasMsg: !!s.medMsg,
+      medCards: medCards, medEmpty: meds.length === 0,
+      medDueLabel: dueCount === 0 ? 'Nothing due today' : dueCount + ' due today',
+      medCountLabel: meds.length + (meds.length === 1 ? ' medicine' : ' medicines'),
+      medCountShort: meds.length ? meds.length + (meds.length === 1 ? ' medicine' : ' medicines') : 'none added yet',
+
+      docLayers: this.DOCLAYERS,
+      memberView: memberView, doctorView: !memberView,
+      showMember: this.showMember, showDoctor: this.showDoctor,
+      memberTabBg: memberView ? '#0B2A26' : 'transparent', memberTabInk: memberView ? '#FFFFFF' : '#0B2A26',
+      doctorTabBg: memberView ? 'transparent' : '#0B2A26', doctorTabInk: memberView ? '#0B2A26' : '#FFFFFF',
+      pendingCount: pendingGoals.length, pendingAria: pendingGoals.length + ' waiting',
+      goalForm: gf, goalAreas: goalAreas, goalText: this.goalText, goalWeeks: this.goalWeeks, goalNotes: this.goalNotes,
+      goalWithMeds: this.goalWithMeds, submitGoal: this.submitGoal,
+      goalErr: s.goalErr, goalHasErr: !!s.goalErr, goalSent: !!s.goalSent,
+      myGoals: goals.map(decorateGoal),
+      queue: queue, queueEmpty: queue.length === 0,
+      reviewedList: reviewedList, reviewedEmpty: reviewedList.length === 0,
+
+      rootClass: this._still ? 'hm hm-still' : 'hm',
+      accent: accent,
+      ringColor: this.rgba(accent, 0.55),
+      glowColor: this.rgba(accent, 0.35),
+      setHeroCanvas: this.setHeroCanvas, heroMove: this.heroMove, heroLeave: this.heroLeave,
+      mantra: this.MANTRAS[s.mantra % this.MANTRAS.length], nextMantra: this.nextMantra,
+
+      cartOpen: !!s.cartOpen, toggleCart: this.toggleCart, closeCart: this.closeCart,
+      cartItems: cartItems, cartCount: cartCount, cartEmpty: cartItems.length === 0, cartHasItems: cartItems.length > 0,
+      cartLabel: cartItems.length ? 'Cart, ' + cartCount + (cartCount === 1 ? ' item' : ' items') : 'Cart, empty',
+
+      areas: areas,
+
+      tipCats: tipCats, tipPager: tipPager, tipCounter: tipCounter,
+      prevTip: this.prevTip, nextTip: this.nextTip,
+      ringTips: ringTips, radius: radius, cardW: cardW, ringDeg: (-s.ring * stepDeg).toFixed(2),
+
+      shopCats: shopCats, products: products,
+
+      orbScale: s.breathOn ? scales[s.phase] : 0.72,
+      breathLabel: breathLabel, breathSub: breathSub, breathCount: s.breathOn ? String(s.count) : '',
+      breathBtn: s.breathOn ? 'Stop' : (s.breathDone ? 'Go again' : 'Start breathing'),
+      breathOn: !!s.breathOn, breathOff: !s.breathOn, toggleBreath: this.toggleBreath,
+
+      glasses: s.glasses, goal: s.goal, glassList: glassList, hydroStatus: hydroStatus,
+      fillPct: Math.round(Math.min(s.glasses / s.goal, 1) * 100), waveOp: s.glasses > 0 ? 1 : 0,
+      goalDown: this.goalDown, goalUp: this.goalUp, resetWater: this.resetWater,
+
+      email: s.email, onEmail: this.onEmail, subscribe: this.subscribe,
+      subOk: s.sub === 'ok', subErr: s.sub === 'err', subForm: s.sub !== 'ok'
+    };
+  }
+}
+
+/* ---------- Start the page ---------- */
+(function () {
+  var tpl = document.getElementById('hm-template');
+  hmApp.comp = new Component(window.HM_SETTINGS || {});
+  hmApp.root = hmInstantiate(Array.prototype.slice.call(tpl.content.childNodes));
+  document.getElementById('app').appendChild(hmApp.root.frag);
+  hmRender();
+  if (typeof hmApp.comp.componentDidMount === 'function') hmApp.comp.componentDidMount();
+})();
+</script>
+</body>
+</html>
